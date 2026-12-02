@@ -1,0 +1,158 @@
+/* Custom Styling for Fi Almadrasa Academy - Inspired by Logo Palette */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+:root {
+  /* Exact Logo Colors */
+  --logo-coral: #FF5A43;        /* "في المدرسة" text & heart */
+  --logo-coral-hover: #E4452F;
+  --logo-coral-light: #FFF2EF;
+  --logo-coral-border: #FFD5CE;
+
+  --logo-teal: #009688;         /* "أبناؤنا في الخارج" ribbon & shirts */
+  --logo-teal-dark: #00796B;
+  --logo-teal-deep: #004D40;
+  --logo-teal-light: #E0F7F4;
+  --logo-teal-border: #B2DFDB;
+
+  --logo-sun: #FFB703;          /* The smiling sun & backpacks */
+  --logo-sun-light: #FFF8E1;
+  --logo-sun-border: #FFE082;
+
+  --logo-cream: #FFFDF9;        /* Warm background from the inner circle */
+  --logo-soft-bg: #F4FBF9;
+  
+  --text-main: #1C3038;
+  --text-muted: #5A717B;
+}
+
+* {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar matching logo teal */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f8f7;
+}
+::-webkit-scrollbar-thumb {
+  background: #80cbc4;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #009688;
+}
+
+/* Floating animation */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.15);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 4s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+.animate-live {
+  animation: livePulse 1.8s infinite;
+}
+
+/* Hero Background matching Logo Palette */
+.hero-gradient-bg {
+  background: radial-gradient(circle at 85% 15%, rgba(255, 90, 67, 0.09) 0%, transparent 50%),
+              radial-gradient(circle at 15% 85%, rgba(0, 150, 136, 0.12) 0%, transparent 50%),
+              radial-gradient(circle at 50% 50%, rgba(255, 183, 3, 0.06) 0%, transparent 60%),
+              linear-gradient(180deg, #FFFFFF 0%, #F5FBF9 100%);
+}
+
+.pattern-dots {
+  background-image: radial-gradient(#b2dfdb 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Cards & Interactions */
+.feature-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 35px -10px rgba(0, 150, 136, 0.12);
+  border-color: #80cbc4;
+}
+
+.session-row {
+  transition: all 0.2s ease;
+}
+.session-row:hover {
+  background-color: #F0FDF4;
+  transform: translateX(-4px);
+}
+
+/* Tab active state */
+.tab-btn.active {
+  background-color: #009688;
+  color: white;
+  box-shadow: 0 4px 14px -2px rgba(0, 150, 136, 0.4);
+}
+
+.session-track-btn.active {
+  background-color: #004D40;
+  color: white;
+  box-shadow: 0 4px 12px -2px rgba(0, 77, 64, 0.35);
+}
+
+/* Accordion */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease-out, opacity 0.3s ease;
+  opacity: 0;
+}
+.faq-item.open .faq-answer {
+  max-height: 320px;
+  opacity: 1;
+}
+.faq-item.open .faq-icon {
+  transform: rotate(180deg);
+}
+
+/* Logo ribbon inspired badge */
+.logo-ribbon-badge {
+  background: linear-gradient(135deg, #009688 0%, #00796B 100%);
+  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.25);
+}
