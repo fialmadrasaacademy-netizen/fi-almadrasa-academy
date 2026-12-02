@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكاديمية في المدرسة | دروس وتأسيس أبناؤنا في الخارج (عربي - لغات - إنترناشونال)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            coral: {
+              50: '#fff5f2',
+              100: '#ffe8e3',
+              200: '#ffd2c9',
+              300: '#ffa797',
+              400: '#ff7b68',
+              500: '#FF5A43', /* لون عنوان "في المدرسة" والقلب في اللوجو */
+              600: '#e5452f',
+              700: '#c5321e',
+              800: '#9e2616',
+            },
+            teal: {
+              50: '#f0fbf9',
+              100: '#e0f7f4',
+              200: '#b2dfdb',
+              300: '#80cbc4',
+              400: '#26a69a',
+              500: '#00A896',
+              600: '#009688', /* لون شريط "أبناؤنا في الخارج" وتيشيرتات الأولاد */
+              700: '#00796B',
+              800: '#00695C',
+              900: '#004D40',
+              950: '#00332a'
+            },
+            sun: {
+              50: '#fffde7',
+              100: '#fff9c4',
+              200: '#fff59d',
+              300: '#ffee58',
+              400: '#ffd54f',
+              500: '#FFB703', /* لون الشمس المبتسمة وحقائب المدرسة باللوجو */
+              600: '#f59e0b',
+              700: '#d97706'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#F8FCFB] text-slate-800 font-cairo antialiased selection:bg-coral-500 selection:text-white">
+
+  <!-- ================= TOP ANNOUNCEMENT BAR (LOGO TEAL & CORAL) ================= -->
+  <div class="bg-gradient-to-r from-teal-900 via-teal-700 to-coral-600 text-white text-xs md:text-sm py-2.5 px-4 shadow-sm relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-black bg-sun-500 text-teal-950 shadow-sm animate-pulse">
+          ☀️ في المدرسة
+        </span>
+        <span class="font-bold">
+          أكاديمية تعليمية متخصصة لطلاب أبناؤنا في الخارج: <span class="text-sun-300 underline font-black">«هنوصل لكل مصري وعربي عايش في أي بلد في العالم ✈️🌍»</span>
+        </span>
+      </div>
+      
+      <div class="flex items-center gap-4 text-xs">
+        <a href="#live-sessions" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 text-white font-bold hover:bg-black/40 transition">
+          <span class="w-2 h-2 rounded-full bg-coral-400 animate-ping"></span>
+          <span>بوابة لينكات الحصص المباشرة</span>
+        </a>
+        <a href="https://wa.me/201000000000" target="_blank" class="flex items-center gap-1.5 hover:underline font-bold text-sun-300">
+          <span>واتساب الأكاديمية</span>
+          <svg class="w-4 h-4 inline" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN NAVBAR (CLEAN WHITE WITH TEAL & CORAL ACCENTS) ================= -->
+  <header class="sticky top-0 bg-white/95 backdrop-blur-md shadow-sm z-40 border-b border-teal-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-13 h-13 rounded-2xl overflow-hidden border-2 border-teal-600 shadow-md group-hover:scale-105 transition duration-300">
+          <img src="assets/logo-poster.jpg" alt="شعار أكاديمية في المدرسة" class="w-12 h-12 object-cover object-center">
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="text-2xl font-black text-coral-500 tracking-tight">في المدرسة</span>
+            <span class="text-[11px] bg-teal-100 text-teal-800 font-black px-2 py-0.5 rounded-full border border-teal-200">أكاديمية تعليمية</span>
+          </div>
+          <span class="text-[11px] font-bold text-teal-700 tracking-wide">أبناؤنا في الخارج • Fi Almadrasa</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
+        <a href="#tracks" class="text-teal-700 hover:text-teal-900 font-black transition flex items-center gap-1">
+          <span>🎯 الأقسام: عربي • لغات • إنترناشونال</span>
+        </a>
+        <a href="#live-sessions" class="text-coral-600 hover:text-coral-700 font-black transition flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-coral-500 animate-live"></span>
+          <span>دخول السيشنات (Live)</span>
+        </a>
+        <a href="#packages" class="hover:text-teal-600 transition">باقات الاشتراك الـ ٣</a>
+        <a href="#young-investor" class="hover:text-teal-800 text-teal-700 font-black transition flex items-center gap-1">
+          <span>💼 المستثمر الصغير</span>
+        </a>
+        <a href="#identity" class="hover:text-coral-600 transition">الهوية المصرية</a>
+        <a href="#faq" class="hover:text-teal-600 transition">الأسئلة الشائعة</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="#live-sessions" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs shadow-md transition flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sun-400 animate-pulse"></span>
+          <span>لينك السيشن اليوم</span>
+        </a>
+        <button class="open-enroll-btn px-5 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-xs shadow-md shadow-coral-500/25 transition duration-200 transform hover:-translate-y-0.5">
+          حجز حصة تجريبية مجاناً
+        </button>
+      </div>
+
+      <!-- Mobile Button -->
+      <div class="lg:hidden flex items-center gap-2">
+        <a href="#live-sessions" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold">
+          السيشنات
+        </a>
+        <button id="mobile-menu-btn" class="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="drawer-content fixed inset-y-0 right-0 w-4/5 max-w-sm bg-white shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-teal-100">
+          <div class="flex items-center gap-2">
+            <img src="assets/logo-poster.jpg" alt="Logo" class="w-10 h-10 rounded-xl object-cover">
+            <span class="font-bold text-coral-500 text-lg">أكاديمية في المدرسة</span>
+          </div>
+          <button id="close-mobile-menu" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+            ✕
+          </button>
+        </div>
+        <div class="flex flex-col gap-4 mt-6 text-base font-bold text-slate-700">
+          <a href="#tracks" class="mobile-nav-link text-teal-700 font-black py-1">🎯 الأقسام: عربي - لغات - إنترناشونال</a>
+          <a href="#live-sessions" class="mobile-nav-link text-coral-600 font-black py-1">🔴 روابط دخول السيشنات المباشرة</a>
+          <a href="#packages" class="mobile-nav-link hover:text-teal-600 py-1">باقات الاشتراك الـ ٣</a>
+          <a href="#young-investor" class="mobile-nav-link text-teal-700 font-black py-1">💼 كورس المستثمر الصغير</a>
+          <a href="#identity" class="mobile-nav-link hover:text-coral-600 py-1">🇪🇬 الهوية المصرية</a>
+          <a href="#faq" class="mobile-nav-link hover:text-teal-600 py-1">الأسئلة الشائعة</a>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-teal-100 flex flex-col gap-3">
+        <button class="open-enroll-btn w-full py-3 rounded-xl bg-coral-500 text-white font-bold text-center shadow-md">
+          احجز حصة تجريبية مجانية
+        </button>
+        <a href="https://wa.me/201000000000" class="w-full py-3 rounded-xl border border-teal-600 text-teal-700 font-bold text-center">
+          تواصل معنا عبر واتساب
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION (WARM CHEERFUL LOGO PALETTE) ================= -->
+  <section class="relative overflow-hidden hero-gradient-bg pt-10 pb-20 lg:py-20 pattern-dots">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 flex flex-col items-start text-right">
+          
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs sm:text-sm font-black mb-6 animate-pulse-slow">
+            <span class="text-base text-sun-500">☀️</span>
+            <span>أكاديمية تعليمية متخصصة لطلاب «أبناؤنا في الخارج»</span>
+            <span class="text-xs bg-coral-500 text-white px-2 py-0.5 rounded-full font-bold">عربي • لغات • دولي</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-5xl font-black text-slate-900 leading-[1.3] mb-6">
+            «هنوصل لكل مصري وعربي في أي مكان بالعالم» ✈️🌍<br>
+            <span class="text-coral-500 underline decoration-sun-400 decoration-wavy decoration-2">أكاديمية في المدرسة:</span> تعليم ممتع وتفوق دائم
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-8 max-w-2xl font-medium">
+            نوفر شروحات ومراجعات مباشرة لجميع مواد المنهج المصري في <strong class="text-teal-800 font-black">أقسام العربي، ومدارس اللغات والتجريبي، وقسم الإنترناشونال (IG / American ومواد الهوية)</strong> لمساعدة أبنائنا المغتربين على التفوق في امتحانات السفارة، مع تحفيظ القرآن الكريم وكورس <strong class="text-coral-600 font-black">«المستثمر الصغير»</strong>.
+          </p>
+
+          <!-- 3 Mini Preview Cards (Logo Colors) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mb-8">
+            <div class="p-3.5 rounded-2xl bg-white border border-coral-200 shadow-sm flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-coral-100 text-coral-600 flex items-center justify-center font-black text-sm">عربي</span>
+              <div>
+                <p class="font-black text-slate-900 text-xs">قسم المنهج العربي</p>
+                <p class="text-[11px] text-slate-500 font-semibold">حكومي وخاص عربي</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-teal-200 shadow-sm flex items-center gap-3 bg-teal-50/40">
+              <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-black text-sm">لغات</span>
+              <div>
+                <p class="font-black text-teal-900 text-xs">قسم اللغات والتجريبي</p>
+                <p class="text-[11px] text-teal-700 font-bold">Math & Science بالإنجليزية</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-sun-300 shadow-sm flex items-center gap-3 bg-sun-50/40">
+              <span class="w-9 h-9 rounded-xl bg-sun-100 text-amber-800 flex items-center justify-center font-black text-sm">دولي</span>
+              <div>
+                <p class="font-black text-slate-900 text-xs">قسم الإنترناشونال</p>
+                <p class="text-[11px] text-amber-800 font-bold">IG / American / مواد الهوية</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+            <button class="open-enroll-btn w-full sm:w-auto px-8 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-black text-base shadow-xl shadow-coral-500/30 transition duration-200 transform hover:-translate-y-1 flex items-center justify-center gap-2">
+              <span>احجز حصة تجريبية مجاناً لابنك</span>
+              <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+            
+            <a href="#live-sessions" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-base transition flex items-center justify-center gap-2 shadow-lg shadow-teal-700/25">
+              <span class="w-2.5 h-2.5 rounded-full bg-sun-400 animate-pulse"></span>
+              <span>روابط دخول السيشنات اليوم</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Hero Graphic (Matching Logo Frame) -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          
+          <!-- Background decorative glow matching logo -->
+          <div class="absolute -inset-4 bg-gradient-to-tr from-coral-500/20 via-teal-500/20 to-sun-400/25 rounded-3xl blur-2xl transform rotate-2"></div>
+
+          <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-white">
+            <div class="relative bg-teal-50 pt-2 flex items-center justify-center">
+              <img src="assets/logo-poster.jpg" alt="في المدرسة - أبناؤنا في الخارج" class="w-full h-auto object-contain max-h-[440px] drop-shadow-md transform transition hover:scale-105 duration-500">
+              
+              <!-- Ribbon Badge on image -->
+              <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-black text-teal-800 border border-teal-200 shadow-sm flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                <span>أكاديمية تعليمية متخصصة</span>
+              </div>
+            </div>
+
+            <div class="p-5 bg-gradient-to-b from-white to-teal-50/50 border-t border-teal-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-slate-500">دعم دراسي وتأسيس ومراجعات</p>
+                <p class="text-sm font-black text-teal-900">عربي • لغات • إنترناشونال</p>
+              </div>
+              <a href="#tracks" class="text-xs font-black bg-coral-500 text-white px-3.5 py-2 rounded-xl hover:bg-coral-600 transition shadow-sm">
+                استكشف الأقسام الـ ٣
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 1: THE 3 DEPARTMENTS / TRACKS (TEAL & CORAL CARDS) ================= -->
+  <section id="tracks" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-teal-100 text-teal-800 font-black text-xs mb-3">
+          أقسام الأكاديمية الرئيسية
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4">
+          أقسامنا الدراسية: عربي، لغات، وإنترناشونال 🎯
+        </h2>
+        <p class="text-slate-600 font-medium text-base">
+          صممنا مسارات تعليمية متخصصة تناسب نوع المدرسة التي يدرس بها ابنك بالخارج لضمان أفضل تحصيل دراسي.
+        </p>
+      </div>
+
+      <!-- 3 Department Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-12">
+        
+        <!-- Track 1: Arabic (Coral Accent) -->
+        <div class="p-8 rounded-3xl bg-[#FFFDF9] border-2 border-coral-200 flex flex-col justify-between hover:border-coral-400 hover:shadow-xl transition">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-coral-100 text-coral-600 flex items-center justify-center text-3xl mb-6 font-black shadow-sm">
+              📚
+            </div>
+            <span class="px-3 py-1 rounded-full bg-coral-100 text-coral-800 font-black text-xs">
+              القسم الأول
+            </span>
+            <h3 class="text-2xl font-black text-slate-900 mt-3 mb-3">قسم المنهج العربي</h3>
+            <p class="text-xs text-slate-600 leading-relaxed font-medium mb-6">
+              مخصص لطلاب المدارس الحكومية والخاصة عربي. تدريس كامل لمواد المنهج المصري باللغة العربية مع التدريب على نماذج امتحانات السفارات.
+            </p>
+
+            <ul class="space-y-3 text-xs font-semibold text-slate-700 border-t border-coral-100 pt-5 mb-8">
+              <li class="flex items-center gap-2">
+                <span class="text-coral-500 font-bold">✓</span>
+                <span>اللغة العربية (نحو، قراءة، نصوص، تعبير وإملاء)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-coral-500 font-bold">✓</span>
+                <span>الرياضيات والعلوم باللغة العربية</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-coral-500 font-bold">✓</span>
+                <span>الدراسات الاجتماعية والتربية الدينية الإسلامية</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-coral-500 font-bold">✓</span>
+                <span>حل بنوك الأسئلة وامتحانات الأعوام السابقة</span>
+              </li>
+            </ul>
+          </div>
+
+          <button class="open-enroll-btn w-full py-3 rounded-xl bg-coral-50 border border-coral-300 text-coral-700 font-black text-xs hover:bg-coral-500 hover:text-white transition" data-track="قسم المنهج العربي">
+            تسجيل في قسم المنهج العربي
+          </button>
+        </div>
+
+        <!-- Track 2: Languages (Teal Accent - Featured) -->
+        <div class="p-8 rounded-3xl bg-white border-2 border-teal-600 flex flex-col justify-between shadow-xl relative hover:shadow-2xl transition transform lg:-translate-y-2">
+          <div class="absolute -top-3.5 right-1/2 transform translate-x-1/2 bg-teal-600 text-white text-xs font-black px-4 py-1 rounded-full shadow-md">
+            مدارس اللغات والتجريبي 🔬
+          </div>
+
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-3xl mb-6 font-black shadow-sm">
+              🧪
+            </div>
+            <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 font-black text-xs">
+              القسم الثاني
+            </span>
+            <h3 class="text-2xl font-black text-slate-900 mt-3 mb-3">قسم اللغات والتجريبي</h3>
+            <p class="text-xs text-slate-600 leading-relaxed font-medium mb-6">
+              مخصص لطلاب المدارس الرسمية للغات (تجريبي) ومدارس اللغات الخاصة بالخارج مع كبار مدرسي اللغات في مصر.
+            </p>
+
+            <ul class="space-y-3 text-xs font-semibold text-slate-700 border-t border-teal-100 pt-5 mb-8">
+              <li class="flex items-center gap-2">
+                <span class="text-teal-600 font-black">✓</span>
+                <span><strong>Math & Science:</strong> شرح مفصل ومصطلحات بالإنجليزية</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-teal-600 font-black">✓</span>
+                <span><strong>Connect & Connect Plus:</strong> تأسيس لغوي متقدم</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-teal-600 font-black">✓</span>
+                <span>اللغة العربية والدراسات باللغة العربية لامتحانات السفارة</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-teal-600 font-black">✓</span>
+                <span>تجارب علمية افتراضية تفاعلية أسبوعية</span>
+              </li>
+            </ul>
+          </div>
+
+          <button class="open-enroll-btn w-full py-3 rounded-xl bg-teal-600 text-white font-black text-xs hover:bg-teal-700 transition shadow-md" data-track="قسم اللغات والتجريبي">
+            تسجيل في قسم اللغات (Languages)
+          </button>
+        </div>
+
+        <!-- Track 3: International (Teal & Sunshine Accent) -->
+        <div class="p-8 rounded-3xl bg-[#FFFDF9] border-2 border-sun-300 flex flex-col justify-between hover:border-teal-400 hover:shadow-xl transition">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-sun-100 text-amber-800 flex items-center justify-center text-3xl mb-6 font-black shadow-sm">
+              🌐
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sun-100 text-amber-900 font-black text-xs">
+              القسم الثالث
+            </span>
+            <h3 class="text-2xl font-black text-slate-900 mt-3 mb-3">قسم الإنترناشونال (International)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed font-medium mb-6">
+              لطلاب الدبلومة الأمريكية (American) والبريطانية (IGCSE) والمدارس الدولية بالخارج، لتأهيلهم لمواد الهوية ومعادلة الثانوية العامة.
+            </p>
+
+            <ul class="space-y-3 text-xs font-semibold text-slate-700 border-t border-sun-100 pt-5 mb-8">
+              <li class="flex items-center gap-2">
+                <span class="text-teal-600 font-bold">✓</span>
+                <span><strong>مواد الهوية المصرية:</strong> (عربي - دين - دراسات وتاريخ مصر)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-teal-600 font-bold">✓</span>
+                <span>تأهيل لمعادلة شهادات الثانوية الأجنبية للتنسيق المصري</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-teal-600 font-bold">✓</span>
+                <span>دعم تأسيسي في اللغة العربية للطلاب متحدثي الإنجليزية</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-teal-600 font-bold">✓</span>
+                <span>مواعيد مرنة في عطلة نهاية الأسبوع تلائم المدارس الأجنبية</span>
+              </li>
+            </ul>
+          </div>
+
+          <button class="open-enroll-btn w-full py-3 rounded-xl bg-sun-50 border border-sun-300 text-amber-900 font-black text-xs hover:bg-sun-500 hover:text-white transition" data-track="قسم الإنترناشونال (International)">
+            تسجيل في قسم الإنترناشونال
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: LIVE SESSIONS ACCESS PORTAL (DEEP LOGO TEAL) ================= -->
+  <section id="live-sessions" class="py-20 bg-teal-950 text-white relative overflow-hidden">
+    <!-- Glow effects using coral & sun -->
+    <div class="absolute top-0 right-1/4 w-96 h-96 bg-coral-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-sun-500/15 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-coral-500/20 text-coral-300 border border-coral-500/30 font-black text-xs mb-3">
+          <span class="w-2 h-2 rounded-full bg-coral-500 animate-live"></span>
+          <span>بوابة دخول الفصول الافتراضية المباشرة</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4">
+          روابط دخول السيشنات اليومية لطلاب الأكاديمية 🔴
+        </h2>
+        <p class="text-teal-100/80 text-base font-medium">
+          اختر قسمك الدراسي للدخول المباشر إلى حصتك الجارية أو القادمة بنقرة واحدة عبر (Zoom / Google Meet / Teams) دون عناء البحث في الرسائل.
+        </p>
+      </div>
+
+      <!-- Track Switcher -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
+        <button class="session-track-btn active px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm bg-teal-800 text-white border border-teal-700 transition" data-track="arabic_track">
+          📚 قسم المنهج العربي
+        </button>
+        <button class="session-track-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-teal-900/60 text-teal-200 border border-teal-800 hover:text-white transition" data-track="languages_track">
+          🔬 قسم اللغات (Math & Science)
+        </button>
+        <button class="session-track-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-teal-900/60 text-teal-200 border border-teal-800 hover:text-white transition" data-track="international_track">
+          🌐 قسم الإنترناشونال (IG / American)
+        </button>
+        <button class="session-track-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-teal-900/60 text-teal-200 border border-teal-800 hover:text-white transition" data-track="quran_track">
+          📖 حلقات تحفيظ القرآن الكريم
+        </button>
+        <button class="session-track-btn px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm bg-sun-500 text-teal-950 border border-sun-400 hover:bg-sun-400 transition" data-track="vip_investor">
+          💼 سيشنات «المستثمر الصغير» VIP
+        </button>
+      </div>
+
+      <!-- Live Session List Container -->
+      <div id="sessions-list-container" class="space-y-3.5 max-w-4xl mx-auto text-slate-900">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <div class="mt-8 max-w-4xl mx-auto p-4 rounded-2xl bg-teal-900/80 border border-teal-800 flex flex-wrap items-center justify-between gap-3 text-xs text-teal-200">
+        <div class="flex items-center gap-2">
+          <span class="text-sun-400 text-lg">💡</span>
+          <span>هل تواجه صعوبة في فتح الرابط؟ تواصل مباشرة مع الدعم الفني للأكاديمية على واتساب.</span>
+        </div>
+        <a href="https://wa.me/201000000000" target="_blank" class="text-sun-300 font-bold hover:underline">
+          تواصل مع الدعم الفني للسيشنات ←
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: THE 3 PACKAGES (LOGO PALETTE) ================= -->
+  <section id="packages" class="py-20 bg-[#F5FBF9] border-t border-teal-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-coral-100 text-coral-800 font-black text-xs mb-3">
+          باقات الاشتراك الدراسية
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4">
+          الباقات الدراسية الثلاث في أكاديمية في المدرسة 🌟
+        </h2>
+        <p class="text-slate-600 font-medium text-base mb-8">
+          الباقات متاحة لجميع الأقسام (عربي - لغات - إنترناشونال) لتلائم احتياجات ابنك التعليمية.
+        </p>
+
+        <!-- Toggle cycle -->
+        <div class="inline-flex items-center p-1.5 rounded-2xl bg-white border border-teal-200 shadow-sm">
+          <button class="pricing-cycle-btn px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-md transition" data-cycle="term">
+            فصلي (خصم ١٥%) ⭐
+          </button>
+          <button class="pricing-cycle-btn px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition" data-cycle="monthly">
+            شهري
+          </button>
+          <button class="pricing-cycle-btn px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition" data-cycle="annual">
+            سنوي كامل (خصم ٢٥%) 👑
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Packages -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
+        
+        <!-- PACKAGE 1 -->
+        <div class="rounded-3xl bg-white border border-teal-200 p-8 flex flex-col justify-between hover:shadow-xl transition">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 font-black text-xs mb-4">
+              الباقة الأولى
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 mb-2">باقة المواد الأساسية</h3>
+            <p class="text-xs text-slate-500 font-medium mb-6">
+              شرح وتغطية كاملة للمواد الأساسية المقررة لامتحانات أبناؤنا في الخارج (عربي أو لغات أو إنترناشونال).
+            </p>
+
+            <div class="flex items-baseline gap-1 mb-6 pb-6 border-b border-teal-100">
+              <span class="text-4xl font-black text-teal-800" id="price-basic">٤٥٠</span>
+              <span class="text-sm font-bold text-slate-500">ريال / درهم</span>
+              <span class="text-xs text-slate-400 price-period font-bold block">/ للفصل الدراسي (وفر ١٥%)</span>
+            </div>
+
+            <ul class="space-y-3.5 text-xs font-semibold text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-bold mt-0.5">✓</span>
+                <span><strong>جميع مواد القسم المختار:</strong> عربي / لغات (Math & Science) / إنترناشونال</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-bold mt-0.5">✓</span>
+                <span>فصول تفاعلية حية مباشرة صوت وصورة مع المعلمين</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-bold mt-0.5">✓</span>
+                <span>تسجيل كامل لجميع الحصص متاح ٢٤/٧ للمراجعة</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-bold mt-0.5">✓</span>
+                <span>أوراق عمل وبنك أسئلة ومراجعات امتحانات السفارة</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-slate-400">
+                <span class="mt-0.5">✕</span>
+                <span class="line-through">حلقات تحفيظ وتجويد القرآن الكريم</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-slate-400">
+                <span class="mt-0.5">✕</span>
+                <span class="line-through">كورس المستثمر الصغير (The Young Investor)</span>
+              </li>
+            </ul>
+          </div>
+
+          <button class="open-enroll-btn w-full py-3.5 rounded-xl bg-white border-2 border-teal-300 hover:border-teal-600 text-teal-800 font-black text-xs transition" data-package="باقة المواد الأساسية">
+            اختيار باقة المواد الأساسية
+          </button>
+        </div>
+
+        <!-- PACKAGE 2 -->
+        <div class="rounded-3xl bg-white border-2 border-coral-500 p-8 flex flex-col justify-between shadow-xl relative transform lg:-translate-y-2">
+          
+          <div class="absolute -top-3.5 right-1/2 transform translate-x-1/2 bg-coral-500 text-white text-xs font-black px-4 py-1 rounded-full shadow-md">
+            الأكثر إقبالاً من الأسر 📖
+          </div>
+
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full bg-coral-50 text-coral-800 font-black text-xs mb-4">
+              الباقة الثانية
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 mb-2">المواد الأساسية + القرآن الكريم</h3>
+            <p class="text-xs text-slate-500 font-medium mb-6">
+              شرح كل المواد الأساسية للقسم + حلقات تحفيظ وتجويد القرآن الكريم والتفسير.
+            </p>
+
+            <div class="flex items-baseline gap-1 mb-6 pb-6 border-b border-coral-100">
+              <span class="text-4xl font-black text-coral-500" id="price-quran">٥٩٠</span>
+              <span class="text-sm font-bold text-slate-500">ريال / درهم</span>
+              <span class="text-xs text-slate-400 price-period font-bold block">/ للفصل الدراسي (وفر ١٥%)</span>
+            </div>
+
+            <ul class="space-y-3.5 text-xs font-semibold text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-black mt-0.5">✓</span>
+                <span><strong>كل مميزات باقة المواد الأساسية بالكامل</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-black mt-0.5">✓</span>
+                <span class="text-slate-900 font-bold bg-teal-50 px-1 rounded">حلقات أسبوعية لتحفيظ وتجويد القرآن الكريم</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-black mt-0.5">✓</span>
+                <span>معلمون ومعلمات أزهريون مجازون بالقراءات للأطفال</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-black mt-0.5">✓</span>
+                <span>تفسير مبسط لقصار السور وقصص الأنبياء والآداب النبوية</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-black mt-0.5">✓</span>
+                <span>متابعة وتسميع فردي لكل طالب لتثبيت الحفظ</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-slate-400">
+                <span class="mt-0.5">✕</span>
+                <span class="line-through">كورس المستثمر الصغير (The Young Investor)</span>
+              </li>
+            </ul>
+          </div>
+
+          <button class="open-enroll-btn w-full py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-black text-xs shadow-lg shadow-coral-500/30 transition" data-package="باقة المواد الأساسية + تحفيظ القرآن الكريم">
+            احجز باقة المواد + القرآن الكريم
+          </button>
+        </div>
+
+        <!-- PACKAGE 3 (VIP) -->
+        <div class="rounded-3xl bg-gradient-to-b from-teal-900 via-teal-950 to-teal-950 text-white border-2 border-sun-400 p-8 flex flex-col justify-between shadow-2xl relative">
+          
+          <div class="absolute -top-3.5 right-1/2 transform translate-x-1/2 bg-gradient-to-r from-sun-400 to-sun-500 text-teal-950 text-xs font-black px-4 py-1 rounded-full shadow-md">
+            الباقة الشاملة VIP 👑
+          </div>
+
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full bg-sun-500/20 text-sun-300 font-black text-xs mb-4 border border-sun-500/30">
+              الباقة الثالثة الحصرية
+            </div>
+            <h3 class="text-2xl font-black text-white mb-2">باقة VIP الشاملة</h3>
+            <p class="text-xs text-teal-200/80 font-medium mb-6">
+              المواد الأساسية + القرآن الكريم + كورس «المستثمر الصغير» لإعداد رواد أعمال الغد.
+            </p>
+
+            <div class="flex items-baseline gap-1 mb-6 pb-6 border-b border-teal-800">
+              <span class="text-4xl font-black text-sun-400" id="price-vip">٩٥٠</span>
+              <span class="text-sm font-bold text-teal-200">ريال / درهم</span>
+              <span class="text-xs text-sun-300 price-period font-bold block">/ للفصل الدراسي (وفر ١٥%)</span>
+            </div>
+
+            <ul class="space-y-3.5 text-xs font-medium text-teal-100 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-sun-400 font-black mt-0.5">✓</span>
+                <span class="text-white font-bold">جميع المواد الأساسية للقسم المختار</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sun-400 font-black mt-0.5">✓</span>
+                <span class="text-white font-bold">حلقات تحفيظ وتجويد القرآن الكريم والتفسير</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-teal-900/80 p-2.5 rounded-xl border border-teal-700">
+                <span class="text-sun-400 font-black mt-0.5 text-sm">💼</span>
+                <div>
+                  <strong class="text-sun-300 block">كورس «المستثمر الصغير» كاملاً:</strong>
+                  <span class="text-[11px] text-teal-200">الفرق بين Need & Want، ثقافة التوفير، كيفية إنشاء مشروع صغير، وإدارة المصروف بذكاء.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sun-400 font-black mt-0.5">✓</span>
+                <span>مجموعات مصغرة جداً (VIP) أو متابعة فردية</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sun-400 font-black mt-0.5">✓</span>
+                <span>تقارير شهرية شاملة ومتابعة مباشرة مع الإدارة</span>
+              </li>
+            </ul>
+          </div>
+
+          <button class="open-enroll-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-sun-400 to-sun-500 hover:from-sun-500 hover:to-sun-600 text-teal-950 font-black text-xs shadow-lg transition" data-package="باقة VIP الشاملة (المواد + القرآن + كورس المستثمر الصغير)">
+            احجز باقة VIP الشاملة الآن
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4: THE YOUNG INVESTOR MODULE (TEAL & SUNNY ACCENT) ================= -->
+  <section id="young-investor" class="py-20 bg-teal-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,183,3,0.12),transparent_50%)]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-sun-500/20 text-sun-300 border border-sun-500/40 font-black text-xs mb-3">
+          💼 برنامج ريادة الأعمال والوعي المالي للأطفال واليافعين
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-black mb-4 leading-tight">
+          كورس «المستثمر الصغير» (The Young Investor)
+        </h2>
+        <p class="text-teal-100/90 text-base font-medium">
+          نعلم أطفالنا من الصغر ما لا تعلمه المدارس التقليدية: كيف يفهمون قيمة المال، وكيف يدخرون، وكيف يفكرون بعقلية رائد الأعمال الناجح.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left: 4 Pillars -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="p-5 rounded-2xl bg-teal-800/60 border border-teal-700/60 flex items-start gap-4">
+            <span class="w-12 h-12 rounded-xl bg-sun-400 text-teal-950 font-black text-2xl flex items-center justify-center flex-shrink-0 shadow-md">
+              ⚖️
+            </span>
+            <div>
+              <h3 class="text-lg font-black text-white mb-1">الفرق بين الرغبات والاحتياجات (Need vs Want)</h3>
+              <p class="text-xs text-teal-100/90 leading-relaxed font-medium">
+                تمارين عملية يتعلم فيها الطفل كيفية التمييز بين ما يحتاجه للبقاء والنمو (Need) وما يرغب فيه للترفيه الزائد (Want)، ليتخذ قرارات شراء ذكية بدون إلحاح.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-teal-800/60 border border-teal-700/60 flex items-start gap-4">
+            <span class="w-12 h-12 rounded-xl bg-coral-500 text-white font-black text-2xl flex items-center justify-center flex-shrink-0 shadow-md">
+              💰
+            </span>
+            <div>
+              <h3 class="text-lg font-black text-white mb-1">ثقافة التوفير وتحدي الحصالة الذكية</h3>
+              <p class="text-xs text-teal-100/90 leading-relaxed font-medium">
+                استراتيجية تقسيم المصروف إلى ٣ أجزاء: (ادخار - إنفاق ذكي - صدقة وعطاء)، ومتابعة تحديات ادخار أسبوعية تمنح الطفل شعور الإنجاز والمسؤولية.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-teal-800/60 border border-teal-700/60 flex items-start gap-4">
+            <span class="w-12 h-12 rounded-xl bg-sun-400 text-teal-950 font-black text-2xl flex items-center justify-center flex-shrink-0 shadow-md">
+              🚀
+            </span>
+            <div>
+              <h3 class="text-lg font-black text-white mb-1">كيف تصنع مشروعك الصغير الأول؟</h3>
+              <p class="text-xs text-teal-100/90 leading-relaxed font-medium">
+                توجيه الطفل لتحويل هواياته إلى مشروعات صغيرة آمنة وممتعة يتعلم منها حساب التكلفة والأرباح وكيف يخدم مجتمعه.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-teal-800/60 border border-teal-700/60 flex items-start gap-4">
+            <span class="w-12 h-12 rounded-xl bg-teal-500 text-white font-black text-2xl flex items-center justify-center flex-shrink-0 shadow-md">
+              💡
+            </span>
+            <div>
+              <h3 class="text-lg font-black text-white mb-1">قيمة الفلوس وكيف تأتي من العمل والجهد</h3>
+              <p class="text-xs text-teal-100/90 leading-relaxed font-medium">
+                تربية قيم الاحترام والتقدير لجهد الوالدين، وفهم أن المال نتيجة لتقديم فائدة وقيمة حقيقية للآخرين في المجتمع.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Game -->
+        <div class="lg:col-span-6 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-sun-400">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-black text-teal-700 block">🎮 لعبة تفاعلية للأولاد والبنات</span>
+              <h4 class="text-xl font-black text-slate-900">تحدي: هل هذا (Need) أم (Want)؟</h4>
+            </div>
+            <span id="investor-score-badge" class="px-3 py-1.5 rounded-xl bg-sun-100 text-amber-900 font-black text-xs">
+              نقاطك: 0 💰
+            </span>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-teal-50/50 border border-teal-200 text-center mb-6">
+            <div id="investor-item-icon" class="text-6xl mb-3 animate-soft-float">🥗</div>
+            <p id="investor-item-name" class="text-lg font-black text-slate-900 leading-snug">
+              وجبة طعام صحية ومياه شرب
+            </p>
+            <p class="text-xs text-slate-500 font-semibold mt-1">هل تصنف هذا الشيء كاحتياج ضروري أم رغبة وترفيه؟</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <button id="btn-choose-need" class="py-4 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm sm:text-base shadow-md transition flex flex-col items-center justify-center gap-1">
+              <span>ضرورة / احتياج</span>
+              <span class="text-xs text-teal-100 font-bold">(Need)</span>
+            </button>
+            <button id="btn-choose-want" class="py-4 px-4 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-black text-sm sm:text-base shadow-md transition flex flex-col items-center justify-center gap-1">
+              <span>رغبة / رفاهية</span>
+              <span class="text-xs text-coral-100 font-bold">(Want)</span>
+            </button>
+          </div>
+
+          <div id="investor-feedback" class="hidden mb-4"></div>
+
+          <button id="investor-next-btn" class="hidden w-full py-3 rounded-xl bg-teal-900 hover:bg-teal-950 text-white font-black text-xs transition">
+            البند التالي في التحدي ←
+          </button>
+
+          <p class="text-[11px] text-slate-400 text-center mt-4">
+            ✨ متاح حصرياً مع <strong>باقة VIP الشاملة</strong> في أكاديمية في المدرسة.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5: EGYPTIAN IDENTITY ================= -->
+  <section id="identity" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 relative text-center">
+          <div class="relative rounded-3xl bg-teal-50 border-2 border-teal-200 p-8 overflow-hidden">
+            <img src="assets/characters.png" alt="شخصيات في المدرسة" class="w-full h-auto max-h-72 object-contain mx-auto mb-6 drop-shadow-md">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-teal-700 text-white font-black text-xs mb-2 shadow-sm">
+              🇪🇬 البيت المصري في الغربة
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 mb-1">«مصر في قلوبنا أينما كنا»</h3>
+            <p class="text-slate-600 text-xs font-medium">
+              نصنع بيئة دافئة تتحدث بلسان مصر وتشرح تاريخها وقيمها لأبنائنا بالخارج.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col items-start">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-coral-100 text-coral-800 font-black text-xs mb-4">
+            تأصيل الهوية والانتماء الوطني 🇪🇬
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-snug mb-6">
+            «هنوصل لكل مصري وعربي عايش في أي بلد في العالم»
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed mb-6 font-medium">
+            دورنا في الأكاديمية لا يقتصر على الشرح الأكاديمي لمواد المنهج، بل نحرص على غرس حب الوطن في نفوس أبنائنا، ليتعلموا لغتهم العربية الفصحى، ويفهموا تاريخ وجغرافيا بلدهم، ويظلوا مرتبطين بجذورهم مهما عاشوا في دول أجنبية.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-8">
+            <div class="p-4 rounded-2xl bg-teal-50/50 border border-teal-200">
+              <span class="text-xl">🗺️</span>
+              <h4 class="font-black text-slate-900 text-sm mt-1 mb-1">تاريخ وجغرافيا مصر</h4>
+              <p class="text-xs text-slate-500 font-medium">شرح مبسط لمعالم مصر وحضارتها بأسلوب قصصي تفاعلي يثير فخر الطفل.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-teal-50/50 border border-teal-200">
+              <span class="text-xl">🗣️</span>
+              <h4 class="font-black text-slate-900 text-sm mt-1 mb-1">فصاحة اللسان العربي</h4>
+              <p class="text-xs text-slate-500 font-medium">علاج ضعف القراءة واللكنة الأجنبية ومخارج الحروف مع أفضل المعلمين التربويين.</p>
+            </div>
+          </div>
+
+          <button class="open-enroll-btn px-6 py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+            <span>انضم لأسرة الأكاديمية اليوم</span>
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6: FAQ ACCORDION ================= -->
+  <section id="faq" class="py-20 bg-[#F5FBF9] border-t border-teal-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 font-black text-xs mb-3">
+          إجابات واضحة لأولياء الأمور
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4">
+          الأسئلة الشائعة حول طبيعة الأكاديمية ونظام الحصص
+        </h2>
+        <p class="text-slate-600 font-medium text-base">
+          إجابات شفافة ومباشرة حول دور الأكاديمية والامتحانات والأقسام.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        
+        <div class="faq-item rounded-2xl border border-teal-200 overflow-hidden bg-white open shadow-sm">
+          <button class="faq-header w-full p-5 text-right font-black text-slate-900 flex items-center justify-between gap-4">
+            <span>كيف تساعد الأكاديمية الطلاب على التفوق في امتحانات «أبناؤنا في الخارج»؟</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="faq-answer px-5 pb-5 text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
+            نقوم بشرح المناهج الدراسية كاملة بالتفصيل لجميع الأقسام (عربي، لغات، إنترناشونال)، مع تدريب أسبوعي مكثف على نماذج امتحانات السفارات ونظام الامتحانات الإلكترونية، ومتابعة فردية للواجبات وحل أوراق العمل لضمان حصول الطالب على أعلى الدرجات.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-teal-200 overflow-hidden bg-white shadow-sm">
+          <button class="faq-header w-full p-5 text-right font-black text-slate-900 flex items-center justify-between gap-4">
+            <span>ما الفرق بين أقسام: عربي، ولغات، وإنترناشونال؟</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="faq-answer px-5 pb-5 text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
+            • <strong>قسم المنهج العربي:</strong> يشرح كل المواد باللغة العربية لطلاب المدارس الحكومية والخاصة عربي.<br>
+            • <strong>قسم اللغات والتجريبي:</strong> يشرح مواد Math و Science باللغة الإنجليزية مع منهج Connect Plus وعربي ودراسات باللغة العربية.<br>
+            • <strong>قسم الإنترناشونال (International):</strong> مخصص لطلاب المدارس الدولية (IGCSE & American Diploma) لمساعدتهم في دراسة مواد الهوية الوطنية المصرية (عربي ودين وتاريخ وجغرافيا مصر) لمعادلة الثانوية، بالإضافة لدعم موادهم الدولية.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-teal-200 overflow-hidden bg-white shadow-sm">
+          <button class="faq-header w-full p-5 text-right font-black text-slate-900 flex items-center justify-between gap-4">
+            <span>كيف يدخل الطالب إلى الحصة اليومية المباشرة؟</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="faq-answer px-5 pb-5 text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
+            عبر قسم «بوابة دخول السيشنات Live» في أعلى الموقع، يختار الطالب قسمه ويضغط مباشرة على رابط الزووم أو الميت المباشر مع رمز المرور، كما تصل الروابط على جروبات الواتساب الخاصة بكل مرحلة.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-teal-200 overflow-hidden bg-white shadow-sm">
+          <button class="faq-header w-full p-5 text-right font-black text-slate-900 flex items-center justify-between gap-4">
+            <span>ما هو كورس «المستثمر الصغير»؟</span>
+            <svg class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="faq-answer px-5 pb-5 text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
+            هو كورس حصري متاح ضمن باقة VIP الشاملة، يعلم الأولاد والبنات من سن ٦ إلى ١٦ سنة الفرق بين الاحتياجات والرغبات (Need vs Want)، وثقافة التوفير والادخار الذكي، وقيمة النقود، وكيفية إطلاق مشروعات صغيرة آمنة وممتعة.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA (CORAL & TEAL GRADIENT) ================= -->
+  <section class="py-16 bg-gradient-to-r from-coral-500 via-coral-600 to-teal-700 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white font-black text-xs mb-4">
+        ☀️ أكاديمية في المدرسة • أبناؤنا في الخارج
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-black mb-6 leading-tight">
+        «هنوصل لكل مصري وعربي عايش في أي بلد في العالم»
+      </h2>
+      <p class="text-base sm:text-lg text-white/90 max-w-2xl mx-auto mb-8 font-medium">
+        احجز لابنك حصة تجريبية مجانية الآن وتعرف على معلمي الأكاديمية في قسم المنهج العربي أو اللغات أو الإنترناشونال.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button class="open-enroll-btn px-8 py-4 rounded-2xl bg-white text-coral-600 hover:bg-slate-100 font-black text-base shadow-2xl transition transform hover:-translate-y-1">
+          احجز حصة تجريبية مجانية الآن 🚀
+        </button>
+        <a href="#live-sessions" class="px-7 py-4 rounded-2xl bg-teal-900/80 hover:bg-teal-900 text-white border border-white/20 font-black text-base transition flex items-center gap-2">
+          <span>دخول روابط السيشنات الحية 🔴</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (DEEP LOGO TEAL) ================= -->
+  <footer class="bg-teal-950 text-slate-300 pt-16 pb-12 border-t border-teal-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-teal-900">
+        
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="assets/logo-poster.jpg" alt="في المدرسة" class="w-12 h-12 rounded-xl object-cover">
+            <div>
+              <span class="text-xl font-black text-coral-400 block">أكاديمية في المدرسة</span>
+              <span class="text-xs text-sun-400 font-bold">أبناؤنا في الخارج • Fi Almadrasa</span>
+            </div>
+          </div>
+          <p class="text-xs text-teal-100/80 leading-relaxed font-medium mb-4">
+            أكاديمية تعليمية متخصصة في تقديم الدروس والمراجعات والتأسيس أونلاين لطلاب أبناؤنا في الخارج في أقسام: عربي، لغات، وإنترناشونال، مع تحفيظ القرآن الكريم وكورس المستثمر الصغير.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-black text-sm mb-4">أقسام الأكاديمية</h4>
+          <ul class="space-y-2.5 text-xs text-teal-200/80 font-semibold">
+            <li><a href="#tracks" class="hover:text-coral-400 transition">قسم المنهج العربي</a></li>
+            <li><a href="#tracks" class="hover:text-sun-400 transition">قسم اللغات والتجريبي</a></li>
+            <li><a href="#tracks" class="hover:text-coral-400 transition">قسم الإنترناشونال</a></li>
+            <li><a href="#live-sessions" class="hover:text-sun-300 transition font-bold">بوابة السيشنات Live</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="text-white font-black text-sm mb-4">باقات الاشتراك</h4>
+          <ul class="space-y-2.5 text-xs text-teal-200/80 font-semibold">
+            <li><a href="#packages" class="hover:text-white transition">١. باقة المواد الأساسية</a></li>
+            <li><a href="#packages" class="hover:text-white transition">٢. باقة المواد + تحفيظ القرآن الكريم</a></li>
+            <li><a href="#packages" class="hover:text-white transition text-sun-300 font-bold">٣. باقة VIP الشاملة + المستثمر الصغير</a></li>
+            <li><a href="#young-investor" class="hover:text-sun-300 transition">لعبة المستثمر الصغير (Need/Want)</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="text-white font-black text-sm mb-4">شؤون الطلاب والتسجيل</h4>
+          <div class="space-y-2 text-xs font-bold text-teal-100">
+            <p class="flex items-center gap-2">
+              <span class="text-sun-400">📱 واتساب:</span>
+              <span dir="ltr">+20 100 000 0000</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <span class="text-sun-400">✉️ البريد:</span>
+              <span>info@fialmadrasa.com</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <span class="text-coral-400">🌍 شعارنا:</span>
+              <span>هنوصل لكل طالب في أي مكان بالعالم</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-teal-300/70 gap-4">
+        <p>© 2026 أكاديمية في المدرسة (Fi Almadrasa Academy). جميع الحقوق محفوظة.</p>
+        <p class="text-sun-400 font-bold">أكاديمية تدريب ودعم دراسي أونلاين لطلاب أبناؤنا في الخارج</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SESSION ACCESS MODAL ================= -->
+  <div id="session-access-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative border border-slate-100 text-center">
+      <button id="close-session-modal" class="absolute top-4 left-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+        ✕
+      </button>
+
+      <div class="w-14 h-14 rounded-2xl bg-coral-100 text-coral-600 flex items-center justify-center mx-auto mb-3 text-2xl font-black">
+        🔴
+      </div>
+
+      <h3 id="modal-session-title" class="text-xl font-black text-slate-900 mb-1">اللغة العربية</h3>
+      <p id="modal-session-teacher" class="text-xs text-slate-500 font-bold mb-4">مع: أستاذ أحمد الشافعي</p>
+
+      <div class="p-4 rounded-2xl bg-teal-50/50 border border-teal-200 text-right space-y-2 text-xs mb-6">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 font-bold">القاعة الافتراضية:</span>
+          <span id="modal-session-room" class="font-black text-teal-900">قاعة الأمل - زووم</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 font-bold">كلمة المرور (Passcode):</span>
+          <span id="modal-session-passcode" class="font-mono font-black text-coral-600 bg-coral-50 px-2 py-0.5 rounded">2026</span>
+        </div>
+      </div>
+
+      <a id="modal-session-direct-link" href="#" target="_blank" class="w-full py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-black text-sm shadow-lg shadow-coral-500/30 transition flex items-center justify-center gap-2 mb-2">
+        <span>انضم إلى الحصة الآن 🚀</span>
+      </a>
+
+      <p class="text-[11px] text-slate-400">تأكد من فتح تطبيق Zoom أو Teams قبل الضغط على الرابط.</p>
+    </div>
+  </div>
+
+  <!-- ================= ENROLLMENT MODAL ================= -->
+  <div id="enrollment-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 max-h-[90vh] overflow-y-auto">
+      
+      <button class="close-modal-btn absolute top-5 left-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+        ✕
+      </button>
+
+      <form id="enrollment-form" class="space-y-4">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-coral-100 text-coral-600 flex items-center justify-center mx-auto mb-2 text-2xl font-bold">
+            ☀️
+          </div>
+          <h3 class="text-2xl font-black text-slate-900">حجز حصة تجريبية مجانية</h3>
+          <p class="text-xs text-slate-500 font-medium">أكاديمية في المدرسة لطلاب أبناؤنا في الخارج</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-black text-slate-700 mb-1">اسم ولي الأمر الكريم</label>
+          <input type="text" id="parent-name" required placeholder="مثال: د. هاني عبد الرحمن" class="w-full px-4 py-2.5 rounded-xl border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-black text-slate-700 mb-1">اسم الطالب أو الطالبة</label>
+          <input type="text" id="student-name" required placeholder="مثال: يوسف" class="w-full px-4 py-2.5 rounded-xl border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">القسم الدراسي</label>
+            <select id="student-track-select" class="w-full px-4 py-2.5 rounded-xl border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white font-bold">
+              <option value="قسم المنهج العربي">١. قسم المنهج العربي</option>
+              <option value="قسم اللغات والتجريبي" selected>٢. قسم اللغات والتجريبي (Math & Science)</option>
+              <option value="قسم الإنترناشونال (International)">٣. قسم الإنترناشونال (IG / American / مواد الهوية)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">الصف الدراسي</label>
+            <select id="student-stage-select" class="w-full px-4 py-2.5 rounded-xl border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white">
+              <option value="براعم KG1 - KG2">براعم KG1 - KG2</option>
+              <option value="الصف الأول الابتدائي">الصف الأول الابتدائي</option>
+              <option value="الصف الثاني الابتدائي">الصف الثاني الابتدائي</option>
+              <option value="الصف الثالث الابتدائي">الصف الثالث الابتدائي</option>
+              <option value="الصف الرابع الابتدائي" selected>الصف الرابع الابتدائي</option>
+              <option value="الصف الخامس الابتدائي">الصف الخامس الابتدائي</option>
+              <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+              <option value="المرحلة الإعدادية / المتوسطة">المرحلة الإعدادية / المتوسطة</option>
+              <option value="المرحلة الثانوية العامة">المرحلة الثانوية العامة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">دولة الإقامة الحالية</label>
+            <input type="text" id="student-country" required placeholder="مثال: السعودية / ألمانيا" class="w-full px-4 py-2.5 rounded-xl border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">الباقة المطلوبة</label>
+            <select id="student-package-select" class="w-full px-4 py-2.5 rounded-xl border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white font-bold">
+              <option value="باقة المواد الأساسية">١. باقة المواد الأساسية</option>
+              <option value="باقة المواد الأساسية + تحفيظ القرآن الكريم" selected>٢. باقة المواد + القرآن الكريم</option>
+              <option value="باقة VIP الشاملة (المواد + القرآن + كورس المستثمر الصغير)">٣. باقة VIP الشاملة (+ المستثمر الصغير)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-black text-slate-700 mb-1">رقم الواتساب (مع كود الدولة)</label>
+          <input type="tel" id="parent-phone" required dir="ltr" placeholder="+966 50 000 0000" class="w-full px-4 py-2.5 rounded-xl border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 text-right">
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-black text-sm shadow-lg shadow-coral-500/30 transition">
+          تأكيد طلب الحصة المجانية والتسجيل ←
+        </button>
+
+        <p class="text-[11px] text-slate-400 text-center">
+          🔒 بياناتكم بأمان ولا يتم مشاركتها، وسيتواصل معكم المشرف الأكاديمي فوراً.
+        </p>
+      </form>
+
+      <!-- Success State -->
+      <div id="modal-success" class="hidden text-center py-6">
+        <div class="w-16 h-16 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center mx-auto mb-4 text-3xl">
+          🎉
+        </div>
+        <h4 class="text-2xl font-black text-slate-900 mb-2">تم تسجيل طلبكم بنجاح!</h4>
+        <p class="text-xs text-slate-600 font-medium mb-6 leading-relaxed">
+          سيتواصل معكم منسق الأكاديمية عبر الواتساب لتأكيد موعد الحصة وإرسال روابط الدخول.
+        </p>
+        <a id="modal-wa-link" href="#" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm shadow-md transition mb-3">
+          <span>المتابعة السريعة عبر الواتساب الآن</span>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        </a>
+        <button class="close-modal-btn text-xs text-slate-500 font-bold hover:text-slate-800">
+          إغلاق
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
