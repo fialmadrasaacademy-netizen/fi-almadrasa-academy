@@ -1,7 +1,69 @@
 /**
  * Fi Almadrasa Academy (أكاديمية في المدرسة - أبناؤنا في الخارج)
  * Educational Support & Tutoring Academy (عربي - لغات - إنترناشونال)
+ * Connected to Supabase (enrollments + live_sessions)
  */
+
+const SUPABASE_CONFIG = {
+  url: 'https://xggolwfcgggopkrqzprr.supabase.co',
+  publishableKey: 'sb_publishable_gP5k5XTvb5p_G4evxdlk7Q_fmkdsrsN'
+};
+
+/**
+ * Query active live sessions for a given track from Supabase REST API.
+ * Falls back gracefully to local defaults if the table isn't created yet.
+ */
+async function fetchSessionsFromSupabase(trackKey) {
+  try {
+    const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/live_sessions?track_key=eq.${encodeURIComponent(trackKey)}&is_active=eq.true&order=sort_order.asc,id.asc`;
+    const response = await fetch(endpoint, {
+      method: 'GET',
+      headers: {
+        apikey: SUPABASE_CONFIG.publishableKey,
+        Accept: 'application/json'
+      }
+    });
+
+    if (!response.ok) return null;
+    const rows = await response.json();
+    if (!Array.isArray(rows) || rows.length === 0) return null;
+
+    return rows.map(row => ({
+      subject: row.subject,
+      teacher: row.teacher,
+      time: row.session_time,
+      status: row.status,
+      room: row.room,
+      link: row.meeting_link,
+      passcode: row.passcode
+    }));
+  } catch (err) {
+    console.warn('Supabase live_sessions fallback active:', err);
+    return null;
+  }
+}
+
+/**
+ * Save a parent/student trial enrollment record to Supabase REST API.
+ */
+async function saveEnrollmentToSupabase(payload) {
+  try {
+    const response = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/enrollments`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_CONFIG.publishableKey,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    return response.ok;
+  } catch (err) {
+    console.warn('Supabase enrollment save error:', err);
+    return false;
+  }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
@@ -159,7 +221,7 @@ const liveSessionsData = {
     {
       subject: 'ورشة «المستثمر الصغير»: فن إدارة المصروف والفرق بين (Need & Want)',
       teacher: 'كوتش رامي سليم (خبير الثقافة المالية للأطفال)',
-      time: 'السبت 05:00 م (بتوقيت مكة)',
+      time: 'السبت 05:00 م (توقيت مكة)',
       status: 'upcoming',
       room: 'قاعة رواد الأعمال الصغار VIP',
       link: 'https://zoom.us/j/999888777?pwd=vip',
@@ -168,7 +230,7 @@ const liveSessionsData = {
     {
       subject: 'تحدي المشاريع الصغيرة المنزلية للأولاد والبنات',
       teacher: 'كوتش رامي سليم',
-      time: 'الثلاثاء 06:30 م (بتوقيت مكة)',
+      time: 'الثلاثاء 06:30 م (توقيت مكة)',
       status: 'upcoming',
       room: 'قاعة الابتكار والريادة',
       link: 'https://zoom.us/j/999888777?pwd=vip',
@@ -185,8 +247,7 @@ function initLiveSessionsPortal() {
 
   if (!sessionListContainer) return;
 
-  function renderSessions(trackKey) {
-    const list = liveSessionsData[trackKey] || liveSessionsData['arabic_track'];
+  function renderSessionRows(list) {
     sessionListContainer.innerHTML = list.map((item) => {
       const isLive = item.status === 'live';
       return `
@@ -247,6 +308,19 @@ function initLiveSessionsPortal() {
         openSessionModalWithData({ subject, teacher, room, link, passcode, isLive });
       });
     });
+  }
+
+  let activeTrackRequest = 0;
+
+  async function renderSessions(trackKey) {
+    const requestId = ++activeTrackRequest;
+    const fallbackList = liveSessionsData[trackKey] || liveSessionsData['arabic_track'];
+    renderSessionRows(fallbackList);
+
+    const remoteList = await fetchSessionsFromSupabase(trackKey);
+    if (requestId === activeTrackRequest && remoteList && remoteList.length > 0) {
+      renderSessionRows(remoteList);
+    }
   }
 
   function openSessionModalWithData(data) {
@@ -543,13 +617,15 @@ function initFAQ() {
   });
 }
 
-// 7. ENROLLMENT MODAL
+// 7. ENROLLMENT MODAL (Connected to Supabase + WhatsApp)
 function initEnrollmentModal() {
   const modal = document.getElementById('enrollment-modal');
   const openBtns = document.querySelectorAll('.open-enroll-btn');
   const closeBtns = document.querySelectorAll('.close-modal-btn');
   const form = document.getElementById('enrollment-form');
   const successState = document.getElementById('modal-success');
+  const submitBtn = document.getElementById('enroll-submit-btn');
+  const dbStatusEl = document.getElementById('modal-db-status');
 
   if (!modal) return;
 
@@ -589,15 +665,45 @@ function initEnrollmentModal() {
   });
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const parentName = document.getElementById('parent-name').value;
-      const studentName = document.getElementById('student-name').value;
-      const country = document.getElementById('student-country').value;
+      const parentName = document.getElementById('parent-name').value.trim();
+      const studentName = document.getElementById('student-name').value.trim();
+      const country = document.getElementById('student-country').value.trim();
       const track = document.getElementById('student-track-select').value;
       const stage = document.getElementById('student-stage-select').value;
       const pkg = document.getElementById('student-package-select').value;
-      const phone = document.getElementById('parent-phone').value;
+      const phone = document.getElementById('parent-phone').value.trim();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري حفظ التسجيل... ⏳';
+      }
+
+      const savedToDb = await saveEnrollmentToSupabase({
+        parent_name: parentName,
+        student_name: studentName,
+        country: country,
+        track: track,
+        grade_stage: stage,
+        package_name: pkg,
+        phone: phone
+      });
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'تأكيد طلب الحصة المجانية والتسجيل ←';
+      }
+
+      if (dbStatusEl) {
+        if (savedToDb) {
+          dbStatusEl.textContent = 'تم حفظ بياناتكم في قاعدة بيانات الأكاديمية ✅';
+          dbStatusEl.className = 'text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3 font-bold mb-3';
+        } else {
+          dbStatusEl.textContent = 'يمكنكم المتابعة مباشرة عبر الواتساب لإتمام الحجز 📱';
+          dbStatusEl.className = 'text-xs text-teal-700 bg-teal-50 border border-teal-200 rounded-xl py-2 px-3 font-bold mb-3';
+        }
+      }
 
       const message = `مرحباً أكاديمية في المدرسة 🇪🇬\nأرغب في تسجيل ابني لطلاب أبناؤنا في الخارج:\n• اسم ولي الأمر: ${parentName}\n• اسم الطالب: ${studentName}\n• الدولة: ${country}\n• القسم: ${track}\n• الصف: ${stage}\n• الباقة المختارة: ${pkg}\n• رقم الواتساب: ${phone}`;
       const waUrl = `https://wa.me/201000000000?text=${encodeURIComponent(message)}`;
