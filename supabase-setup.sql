@@ -19,6 +19,9 @@ CREATE TABLE IF NOT EXISTS public.enrollments (
 
 ALTER TABLE public.enrollments ENABLE ROW LEVEL SECURITY;
 
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT INSERT ON TABLE public.enrollments TO anon, authenticated;
+
 -- Allow public visitors to submit new enrollment requests (no public SELECT to protect student/parent privacy)
 DROP POLICY IF EXISTS "Allow public insert on enrollments" ON public.enrollments;
 CREATE POLICY "Allow public insert on enrollments"
@@ -44,6 +47,8 @@ CREATE TABLE IF NOT EXISTS public.live_sessions (
 );
 
 ALTER TABLE public.live_sessions ENABLE ROW LEVEL SECURITY;
+
+GRANT SELECT ON TABLE public.live_sessions TO anon, authenticated;
 
 DROP POLICY IF EXISTS "Allow public read active live_sessions" ON public.live_sessions;
 CREATE POLICY "Allow public read active live_sessions"
