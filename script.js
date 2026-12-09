@@ -9,20 +9,60 @@ const SUPABASE_CONFIG = {
   publishableKey: 'sb_publishable_gP5k5XTvb5p_G4evxdlk7Q_fmkdsrsN'
 };
 
-async function fetchSessionsFromSupabase(trackKey) {
+const STUDENT_SESSION_KEY = 'fi_student_session';
+
+function escapeHtmlSafe(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function getPaidStudentToken() {
+  try {
+    const raw = localStorage.getItem(STUDENT_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const token = parsed?.access_token;
+    const userId = parsed?.user?.id;
+    if (!token || !userId) return null;
+
+    const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/student_profiles?id=eq.${encodeURIComponent(userId)}&select=payment_status`, {
+      headers: {
+        apikey: SUPABASE_CONFIG.publishableKey,
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/json'
+      }
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    if (Array.isArray(rows) && rows[0]?.payment_status === 'paid') {
+      return token;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchSessionsFromSupabase(trackKey, token) {
+  if (!token) return null;
   try {
     const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/live_sessions?track_key=eq.${encodeURIComponent(trackKey)}&is_active=eq.true&order=sort_order.asc,id.asc`;
     const response = await fetch(endpoint, {
       method: 'GET',
       headers: {
         apikey: SUPABASE_CONFIG.publishableKey,
+        Authorization: `Bearer ${token}`,
         Accept: 'application/json'
       }
     });
 
     if (!response.ok) return null;
     const rows = await response.json();
-    if (!Array.isArray(rows) || rows.length === 0) return null;
+    if (!Array.isArray(rows) || rows.length === 0) return [];
 
     return rows.map(row => ({
       subject: row.subject,
@@ -34,7 +74,7 @@ async function fetchSessionsFromSupabase(trackKey) {
       passcode: row.passcode
     }));
   } catch (err) {
-    console.warn('Supabase live_sessions fallback active:', err);
+    console.warn('Supabase live_sessions error:', err);
     return null;
   }
 }
@@ -123,117 +163,34 @@ function initMobileMenu() {
   navLinks.forEach(link => link.addEventListener('click', closeMenu));
 }
 
-// 2. LIVE SESSIONS PORTAL (عربي - لغات - قرآن - المستثمر الصغير)
-const liveSessionsData = {
-  arabic_track: [
-    {
-      subject: 'لغة عربية (قواعد نحو وتعبير) - قسم عربي',
-      teacher: 'أ. أحمد الشافعي',
-      time: '04:30 م (بتوقيت مكة / 03:30 م مصر)',
-      status: 'live',
-      room: 'قاعة الأمل - عربي',
-      link: 'https://zoom.us/j/1234567890?pwd=demo',
-      passcode: '2026'
-    },
-    {
-      subject: 'رياضيات باللغة العربية (المنهج المصري)',
-      teacher: 'أ. محمود صلاح',
-      time: '05:45 م (بتوقيت مكة)',
-      status: 'upcoming',
-      room: 'قاعة الرياضيات 1',
-      link: 'https://zoom.us/j/9876543210?pwd=demo',
-      passcode: '2026'
-    },
-    {
-      subject: 'دراسات اجتماعية (تاريخ وجغرافيا مصر)',
-      teacher: 'أ. خالد جلال',
-      time: '07:00 م (بتوقيت مكة)',
-      status: 'upcoming',
-      room: 'قاعة مصر الحضارة',
-      link: 'https://teams.microsoft.com/l/meetup-join/demo',
-      passcode: '2026'
-    }
-  ],
-  languages_track: [
-    {
-      subject: 'Math (المنهج المصري لغات - Primary & Prep)',
-      teacher: 'Mr. Mohamed Sherif',
-      time: '04:30 م (بتوقيت مكة)',
-      status: 'live',
-      room: 'Math Lab Hall (Zoom)',
-      link: 'https://zoom.us/j/333444555?pwd=demo',
-      passcode: 'LANG2026'
-    },
-    {
-      subject: 'Science (تجارب وشرح مصور لغات)',
-      teacher: 'Dr. Marwa Hosny',
-      time: '06:00 م (بتوقيت مكة)',
-      status: 'upcoming',
-      room: 'Science Lab (Zoom)',
-      link: 'https://zoom.us/j/555666777?pwd=demo',
-      passcode: 'LANG2026'
-    },
-    {
-      subject: 'Connect Plus & Advanced English',
-      teacher: 'Ms. Sarah Adel',
-      time: '07:30 م (بتوقيت مكة)',
-      status: 'upcoming',
-      room: 'English Studio',
-      link: 'https://meet.google.com/demo-eng',
-      passcode: 'LANG2026'
-    }
-  ],
-  quran_track: [
-    {
-      subject: 'حلقة تحفيظ وتجويد القرآن الكريم (المستوى الأول)',
-      teacher: 'الشيخ إبراهيم عبد الله (معلم أزهري مجاز)',
-      time: '04:00 م (بتوقيت مكة)',
-      status: 'upcoming',
-      room: 'قاعة الإيمان القرآنية',
-      link: 'https://meet.google.com/demo-quran1',
-      passcode: 'QURAN'
-    },
-    {
-      subject: 'حلقة تصحيح التلاوة وأحكام التجويد (المستوى المتقدم)',
-      teacher: 'الشيخة فاطمة الزهراء',
-      time: '06:00 م (بتوقيت مكة)',
-      status: 'upcoming',
-      room: 'قاعة النور',
-      link: 'https://meet.google.com/demo-quran2',
-      passcode: 'QURAN'
-    }
-  ],
-  vip_investor: [
-    {
-      subject: 'ورشة «المستثمر الصغير»: فن إدارة المصروف والفرق بين (Need & Want)',
-      teacher: 'كوتش رامي سليم (خبير الثقافة المالية للأطفال)',
-      time: 'السبت 05:00 م (توقيت مكة)',
-      status: 'upcoming',
-      room: 'قاعة رواد الأعمال الصغار VIP',
-      link: 'https://zoom.us/j/999888777?pwd=vip',
-      passcode: 'INVESTOR'
-    },
-    {
-      subject: 'تحدي المشاريع الصغيرة المنزلية للأولاد والبنات',
-      teacher: 'كوتش رامي سليم',
-      time: 'الثلاثاء 06:30 م (توقيت مكة)',
-      status: 'upcoming',
-      room: 'قاعة الابتكار والريادة',
-      link: 'https://zoom.us/j/999888777?pwd=vip',
-      passcode: 'INVESTOR'
-    }
-  ]
-};
-
-function initLiveSessionsPortal() {
+// 2. PAID-ONLY LIVE SESSIONS PORTAL (No links stored or rendered for unpaid visitors)
+async function initLiveSessionsPortal() {
+  const lockedBox = document.getElementById('courses-locked-box');
+  const unlockedBox = document.getElementById('sessions-unlocked-box');
   const trackBtns = document.querySelectorAll('.session-track-btn');
   const sessionListContainer = document.getElementById('sessions-list-container');
   const sessionModal = document.getElementById('session-access-modal');
   const closeSessionModal = document.getElementById('close-session-modal');
 
-  if (!sessionListContainer) return;
+  if (!sessionListContainer || !lockedBox || !unlockedBox) return;
+
+  const paidToken = await getPaidStudentToken();
+  if (!paidToken) {
+    lockedBox.classList.remove('hidden');
+    unlockedBox.classList.add('hidden');
+    sessionListContainer.innerHTML = '';
+    return;
+  }
+
+  lockedBox.classList.add('hidden');
+  unlockedBox.classList.remove('hidden');
 
   function renderSessionRows(list) {
+    if (!list || list.length === 0) {
+      sessionListContainer.innerHTML = '<div class="p-6 rounded-2xl bg-white text-center text-slate-500 font-bold text-sm">لا توجد سيشنات مجدولة في هذا القسم حالياً</div>';
+      return;
+    }
+
     sessionListContainer.innerHTML = list.map((item) => {
       const isLive = item.status === 'live';
       return `
@@ -244,7 +201,7 @@ function initLiveSessionsPortal() {
             </div>
             <div>
               <div class="flex items-center gap-2 mb-1">
-                <span class="font-black text-slate-900 text-base">${item.subject}</span>
+                <span class="font-black text-slate-900 text-base">${escapeHtmlSafe(item.subject)}</span>
                 ${isLive ? `
                   <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-50 text-rose-600 border border-rose-200 animate-pulse">
                     <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span> جارية الآن
@@ -256,22 +213,22 @@ function initLiveSessionsPortal() {
                 `}
               </div>
               <div class="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-slate-500 font-semibold">
-                <span>👨‍🏫 ${item.teacher}</span>
+                <span>👨‍🏫 ${escapeHtmlSafe(item.teacher)}</span>
                 <span>•</span>
-                <span class="text-slate-700 font-bold">⏰ ${item.time}</span>
+                <span class="text-slate-700 font-bold">⏰ ${escapeHtmlSafe(item.time)}</span>
                 <span>•</span>
-                <span>📍 ${item.room}</span>
+                <span>📍 ${escapeHtmlSafe(item.room)}</span>
               </div>
             </div>
           </div>
 
           <div class="flex items-center gap-2.5">
             <button class="join-session-btn w-full md:w-auto px-5 py-2.5 rounded-xl ${isLive ? 'bg-rose-500 hover:bg-rose-600 text-white font-black shadow-lg shadow-rose-500/25' : 'bg-slate-900 hover:bg-slate-800 text-white font-bold'} text-xs sm:text-sm transition flex items-center justify-center gap-2"
-              data-subject="${item.subject}"
-              data-teacher="${item.teacher}"
-              data-room="${item.room}"
-              data-link="${item.link}"
-              data-passcode="${item.passcode}"
+              data-subject="${escapeHtmlSafe(item.subject)}"
+              data-teacher="${escapeHtmlSafe(item.teacher)}"
+              data-room="${escapeHtmlSafe(item.room)}"
+              data-link="${escapeHtmlSafe(item.link)}"
+              data-passcode="${escapeHtmlSafe(item.passcode)}"
               data-islive="${isLive}">
               <span>${isLive ? 'دخول الحصة المباشرة الآن' : 'رابط دخول الحصة'}</span>
               <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -281,17 +238,16 @@ function initLiveSessionsPortal() {
       `;
     }).join('');
 
-    const joinBtns = sessionListContainer.querySelectorAll('.join-session-btn');
-    joinBtns.forEach(btn => {
+    sessionListContainer.querySelectorAll('.join-session-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const subject = btn.getAttribute('data-subject');
-        const teacher = btn.getAttribute('data-teacher');
-        const room = btn.getAttribute('data-room');
-        const link = btn.getAttribute('data-link');
-        const passcode = btn.getAttribute('data-passcode');
-        const isLive = btn.getAttribute('data-islive') === 'true';
-
-        openSessionModalWithData({ subject, teacher, room, link, passcode, isLive });
+        openSessionModalWithData({
+          subject: btn.getAttribute('data-subject'),
+          teacher: btn.getAttribute('data-teacher'),
+          room: btn.getAttribute('data-room'),
+          link: btn.getAttribute('data-link'),
+          passcode: btn.getAttribute('data-passcode'),
+          isLive: btn.getAttribute('data-islive') === 'true'
+        });
       });
     });
   }
@@ -300,12 +256,10 @@ function initLiveSessionsPortal() {
 
   async function renderSessions(trackKey) {
     const requestId = ++activeTrackRequest;
-    const fallbackList = liveSessionsData[trackKey] || liveSessionsData['arabic_track'];
-    renderSessionRows(fallbackList);
-
-    const remoteList = await fetchSessionsFromSupabase(trackKey);
-    if (requestId === activeTrackRequest && remoteList && remoteList.length > 0) {
-      renderSessionRows(remoteList);
+    sessionListContainer.innerHTML = '<div class="p-6 rounded-2xl bg-white text-center text-slate-400 font-bold text-sm">جاري تحميل السيشنات...</div>';
+    const remoteList = await fetchSessionsFromSupabase(trackKey, paidToken);
+    if (requestId === activeTrackRequest) {
+      renderSessionRows(remoteList || []);
     }
   }
 
@@ -342,8 +296,7 @@ function initLiveSessionsPortal() {
     btn.addEventListener('click', () => {
       trackBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const track = btn.getAttribute('data-track');
-      renderSessions(track);
+      renderSessions(btn.getAttribute('data-track'));
     });
   });
 

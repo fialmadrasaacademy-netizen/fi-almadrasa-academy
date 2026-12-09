@@ -82,40 +82,165 @@
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
       
       <!-- Stats Row -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <p class="text-xs font-bold text-slate-500 mb-1">إجمالي الطلبات</p>
+          <p class="text-xs font-bold text-slate-500 mb-1">إجمالي الحجوزات</p>
           <p id="stat-total-enrollments" class="text-3xl font-black text-slate-900">0</p>
         </div>
         <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm">
-          <p class="text-xs font-bold text-amber-700 mb-1">قيد الانتظار (Pending)</p>
+          <p class="text-xs font-bold text-amber-700 mb-1">حجوزات بالانتظار</p>
           <p id="stat-pending-enrollments" class="text-3xl font-black text-amber-600">0</p>
         </div>
+        <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-sm">
+          <p class="text-xs font-bold text-teal-700 mb-1">الطلاب المسجلين</p>
+          <p id="stat-total-students" class="text-3xl font-black text-teal-700">0</p>
+        </div>
         <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm">
-          <p class="text-xs font-bold text-emerald-700 mb-1">تم التواصل / مشترك</p>
-          <p id="stat-done-enrollments" class="text-3xl font-black text-emerald-600">0</p>
+          <p class="text-xs font-bold text-emerald-700 mb-1">طلاب مدفوعين ✅</p>
+          <p id="stat-paid-students" class="text-3xl font-black text-emerald-600">0</p>
         </div>
         <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm">
-          <p class="text-xs font-bold text-rose-700 mb-1">السيشنات المفعّلة</p>
+          <p class="text-xs font-bold text-rose-700 mb-1">فيديوهات / سيشنات</p>
           <p id="stat-active-sessions" class="text-3xl font-black text-rose-600">0</p>
         </div>
       </div>
 
       <!-- Tabs -->
       <div class="flex flex-wrap items-center gap-2 mb-6">
-        <button id="tab-enrollments-btn" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-slate-900 text-white font-black text-sm shadow-sm transition">
-          📋 طلبات أولياء الأمور والطلاب
+        <button id="tab-students-btn" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-slate-900 text-white font-black text-sm shadow-sm transition" data-tab="students">
+          🎓 الطلاب وتفعيل الدفع
         </button>
-        <button id="tab-sessions-btn" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm transition">
-          🔴 إدارة روابط السيشنات المباشرة
+        <button id="tab-videos-btn" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm transition" data-tab="videos">
+          🎬 إدارة الفيديوهات والكورسات
+        </button>
+        <button id="tab-sessions-btn" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm transition" data-tab="sessions">
+          🔴 روابط السيشنات المباشرة
+        </button>
+        <button id="tab-enrollments-btn" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm transition" data-tab="enrollments">
+          📋 طلبات الحصص التجريبية
         </button>
       </div>
 
       <!-- Alert Banner -->
       <div id="admin-toast" class="hidden mb-6 p-3.5 rounded-2xl text-xs font-bold"></div>
 
-      <!-- ================= TAB 1: ENROLLMENTS ================= -->
-      <section id="tab-enrollments-panel" class="space-y-4">
+      <!-- ================= TAB 1: STUDENTS & PAYMENT APPROVAL ================= -->
+      <section id="tab-students-panel" class="admin-tab-panel space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-3 justify-between shadow-sm">
+          <input type="text" id="student-filter-search" placeholder="ابحث باسم الطالب ثلاثي أو رقم ولي الأمر أو البريد..." class="flex-1 min-w-[220px] px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500">
+          <select id="student-filter-payment" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <option value="all">كل حالات الدفع</option>
+            <option value="pending">🔒 بانتظار الدفع (مغلق)</option>
+            <option value="paid">✅ مدفوع ومفعّل</option>
+          </select>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-black">
+                <tr>
+                  <th class="py-3.5 px-4">التسجيل</th>
+                  <th class="py-3.5 px-4">اسم الطالب ثلاثي</th>
+                  <th class="py-3.5 px-4">رقم ولي الأمر</th>
+                  <th class="py-3.5 px-4">البريد / الطريقة</th>
+                  <th class="py-3.5 px-4">القسم والباقة</th>
+                  <th class="py-3.5 px-4">حالة الدفع</th>
+                  <th class="py-3.5 px-4">إجراءات التفعيل</th>
+                </tr>
+              </thead>
+              <tbody id="students-admin-tbody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="7" class="py-10 text-center text-slate-400 font-bold">جاري تحميل حسابات الطلاب...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: COURSE VIDEOS MANAGER ================= -->
+      <section id="tab-videos-panel" class="admin-tab-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <h2 id="video-form-title" class="text-lg font-black text-slate-900 mb-4">➕ إضافة أو تعديل فيديو كورس (يظهر للمدفوعين فقط)</h2>
+          <form id="video-admin-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <input type="hidden" id="edit-video-id" value="">
+
+            <div>
+              <label class="block font-black text-slate-700 mb-1">القسم</label>
+              <select id="vid-track" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
+                <option value="arabic_track">قسم المنهج العربي</option>
+                <option value="languages_track">قسم اللغات (Math & Science)</option>
+                <option value="quran_track">حلقات تحفيظ القرآن الكريم</option>
+                <option value="vip_investor">كورس المستثمر الصغير VIP</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-black text-slate-700 mb-1">المادة</label>
+              <input type="text" id="vid-subject" required placeholder="مثال: اللغة العربية / Math" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+            </div>
+
+            <div>
+              <label class="block font-black text-slate-700 mb-1">عنوان الفيديو / الدرس</label>
+              <input type="text" id="vid-title" required placeholder="مثال: الدرس الأول - قواعد النحو" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+            </div>
+
+            <div>
+              <label class="block font-black text-slate-700 mb-1">اسم المعلم</label>
+              <input type="text" id="vid-teacher" required placeholder="مثال: أ. أحمد الشافعي" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+            </div>
+
+            <div>
+              <label class="block font-black text-slate-700 mb-1">المدة</label>
+              <input type="text" id="vid-duration" required placeholder="مثال: 25 دقيقة" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+            </div>
+
+            <div>
+              <label class="block font-black text-slate-700 mb-1">وصف مختصر</label>
+              <input type="text" id="vid-desc" placeholder="شرح الدرس والتدريبات..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold">
+            </div>
+
+            <div class="md:col-span-3">
+              <label class="block font-black text-slate-700 mb-1">رابط الفيديو (YouTube أو Google Drive أو MP4 مباشر)</label>
+              <input type="url" id="vid-url" required dir="ltr" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-mono text-left">
+            </div>
+
+            <div class="md:col-span-3 flex flex-wrap items-center gap-3 pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black shadow-md transition">
+                حفظ الفيديو في مكتبة الكورسات
+              </button>
+              <button type="button" id="cancel-edit-video-btn" class="hidden px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+                إلغاء التعديل
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-black">
+                <tr>
+                  <th class="py-3.5 px-4">القسم</th>
+                  <th class="py-3.5 px-4">العنوان والمادة</th>
+                  <th class="py-3.5 px-4">المعلم والمدة</th>
+                  <th class="py-3.5 px-4">الرابط</th>
+                  <th class="py-3.5 px-4">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="videos-admin-tbody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="5" class="py-10 text-center text-slate-400 font-bold">جاري تحميل الفيديوهات...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: ENROLLMENTS ================= -->
+      <section id="tab-enrollments-panel" class="admin-tab-panel hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-3 justify-between shadow-sm">
           <input type="text" id="filter-search" placeholder="ابحث باسم ولي الأمر أو الطالب أو الدولة أو الهاتف..." class="flex-1 min-w-[220px] px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500">
           <div class="flex flex-wrap items-center gap-2">
@@ -159,8 +284,8 @@
         </div>
       </section>
 
-      <!-- ================= TAB 2: LIVE SESSIONS MANAGER ================= -->
-      <section id="tab-sessions-panel" class="hidden space-y-6">
+      <!-- ================= TAB 4: LIVE SESSIONS MANAGER ================= -->
+      <section id="tab-sessions-panel" class="admin-tab-panel hidden space-y-6">
         
         <!-- Add / Edit Session Form -->
         <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
