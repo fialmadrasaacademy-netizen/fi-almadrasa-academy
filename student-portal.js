@@ -93,6 +93,49 @@ function isProfileComplete(profile) {
   return profile && isValidTripleName(profile.student_full_name) && isValidPhone(profile.parent_phone);
 }
 
+function openStudentModal() {
+  const modal = document.getElementById('student-portal-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeStudentModal() {
+  const modal = document.getElementById('student-portal-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function updateTopPortalButtons(isLoggedIn) {
+  document.querySelectorAll('.open-student-portal-btn').forEach(btn => {
+    const isCompact = btn.classList.contains('lg:hidden') || btn.closest('.lg\\:hidden');
+    btn.innerHTML = isLoggedIn
+      ? `<span>${isCompact ? 'حسابي' : '🎓 حساب الطالب'}</span>`
+      : `<span>${isCompact ? 'تسجيل الدخول' : '🎓 تسجيل دخول الطالب'}</span>`;
+  });
+}
+
+function initStudentPortalModal() {
+  const modal = document.getElementById('student-portal-modal');
+  document.querySelectorAll('.open-student-portal-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openStudentModal();
+    });
+  });
+
+  document.querySelectorAll('.close-student-portal-btn').forEach(btn => {
+    btn.addEventListener('click', closeStudentModal);
+  });
+
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeStudentModal();
+    });
+  }
+}
+
 function switchView(viewName) {
   const authView = document.getElementById('student-auth-view');
   const compView = document.getElementById('student-complete-profile-view');
@@ -104,16 +147,20 @@ function switchView(viewName) {
   if (viewName === 'auth') {
     if (authView) authView.classList.remove('hidden');
     if (logoutBtn) logoutBtn.classList.add('hidden');
+    updateTopPortalButtons(false);
   } else if (viewName === 'complete') {
     if (compView) compView.classList.remove('hidden');
     if (logoutBtn) logoutBtn.classList.remove('hidden');
+    updateTopPortalButtons(true);
   } else if (viewName === 'dashboard') {
     if (dashView) dashView.classList.remove('hidden');
     if (logoutBtn) logoutBtn.classList.remove('hidden');
+    updateTopPortalButtons(true);
   }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initStudentPortalModal();
   initAuthTabsAndToggles();
   initGoogleAuthButton();
   initRegisterForm();
@@ -168,12 +215,15 @@ async function bootstrapSession() {
 
     if (errDesc) {
       showToast(`❌ تعذر تسجيل الدخول عبر Google: ${errDesc}`, true);
-      history.replaceState(null, '', window.location.pathname + window.location.search + '#student-portal');
-      document.getElementById('student-portal')?.scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      openStudentModal();
     } else if (accessToken) {
       saveSession({ access_token: accessToken, refresh_token: refreshToken || '' });
-      history.replaceState(null, '', window.location.pathname + window.location.search + '#student-portal');
-      document.getElementById('student-portal')?.scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      openStudentModal();
+    } else if (window.location.hash === '#student-portal') {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      openStudentModal();
     }
   }
 

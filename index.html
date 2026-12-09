@@ -76,9 +76,9 @@
 
       <!-- Clean Action Buttons -->
       <div class="hidden sm:flex items-center gap-3.5 flex-shrink-0">
-        <a href="#student-portal" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-sm transition flex items-center gap-2">
-          <span>🎓 تسجيل الطالب</span>
-        </a>
+        <button type="button" class="open-student-portal-btn px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-sm transition flex items-center gap-2">
+          <span>🎓 تسجيل دخول الطالب</span>
+        </button>
         <button class="open-enroll-btn btn-shimmer px-5 py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs shadow-lg shadow-rose-500/25 transition duration-200 transform hover:-translate-y-0.5">
           حجز حصة مجانية
         </button>
@@ -86,9 +86,9 @@
 
       <!-- Mobile Button -->
       <div class="lg:hidden flex items-center gap-2.5">
-        <a href="#student-portal" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-black">
-          تسجيل الطالب
-        </a>
+        <button type="button" class="open-student-portal-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-black">
+          تسجيل الدخول
+        </button>
         <button id="mobile-menu-btn" class="p-2 text-slate-700 hover:bg-slate-100 rounded-lg focus:outline-none">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
@@ -112,15 +112,11 @@
         <div class="flex flex-col gap-5 mt-7 text-base font-bold text-slate-700">
           <a href="#tracks" class="mobile-nav-link hover:text-rose-600 py-1">📚 الأقسام الدراسية</a>
           <a href="#packages" class="mobile-nav-link hover:text-rose-600 py-1">💎 الباقات والأسعار</a>
-          <a href="#student-portal" class="mobile-nav-link text-slate-900 font-black py-1">🎓 تسجيل / دخول الطالب</a>
           <a href="#identity" class="mobile-nav-link hover:text-rose-600 py-1">🇪🇬 عن الأكاديمية</a>
           <a href="#faq" class="mobile-nav-link hover:text-rose-600 py-1">❓ الأسئلة الشائعة</a>
         </div>
       </div>
       <div class="pt-6 border-t border-slate-100 flex flex-col gap-3">
-        <a href="#student-portal" class="mobile-nav-link w-full py-3 rounded-xl bg-slate-900 text-white font-black text-center shadow-md">
-          🎓 لوحة الطالب (تسجيل / دخول)
-        </a>
         <button class="open-enroll-btn w-full py-3 rounded-xl bg-rose-500 text-white font-bold text-center shadow-md">
           احجز حصة تجريبية مجانية
         </button>
@@ -189,10 +185,10 @@
 
           <!-- CTAs -->
           <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
-            <a href="#student-portal" class="btn-shimmer w-full sm:w-auto px-8 py-4 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-base shadow-xl shadow-rose-500/25 transition duration-200 transform hover:-translate-y-1 flex items-center justify-center gap-2">
-              <span>🎓 لوحة الطالب (تسجيل جديد / دخول)</span>
+            <button class="open-enroll-btn btn-shimmer w-full sm:w-auto px-8 py-4 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-base shadow-xl shadow-rose-500/25 transition duration-200 transform hover:-translate-y-1 flex items-center justify-center gap-2">
+              <span>احجز حصة تجريبية مجاناً</span>
               <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </a>
+            </button>
             
             <a href="#packages" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 font-extrabold text-base transition flex items-center justify-center gap-2 shadow-sm hover:shadow">
               <span>تصفح الأقسام والباقات</span>
@@ -463,311 +459,6 @@
           <button class="open-enroll-btn w-full py-3.5 rounded-xl bg-teal-600 text-white font-black text-sm hover:bg-teal-700 transition shadow-md" data-track="قسم اللغات والتجريبي">
             التسجيل في قسم اللغات (Languages)
           </button>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= SECTION 2: INTEGRATED STUDENT PORTAL & PAID-ONLY CLASSROOM ================= -->
-  <section id="student-portal" class="py-20 bg-slate-900 text-white relative overflow-hidden">
-    <div id="live-sessions"></div>
-    <div class="absolute top-0 right-1/4 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal-up">
-
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 font-black text-xs mb-3">
-          <span>🎓 لوحة تسجيل ودخول الطلاب</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-black mb-4">
-          لوحة الطالب والكورسات والفيديوهات 🔒
-        </h2>
-        <p class="text-slate-300 text-base font-medium">
-          سجّل حساب الطالب بالاسم ثلاثياً ورقم ولي الأمر (أو من خلال Google داخل اللوحة). يمكنك تصفح الأقسام والباقات بحرية، ولا تُعرض أي فيديوهات أو كورسات إلا بعد تأكيد الدفع.
-        </p>
-      </div>
-
-      <!-- Portal Toast -->
-      <div id="portal-toast" class="hidden max-w-2xl mx-auto mb-6 p-4 rounded-2xl text-xs sm:text-sm font-bold shadow-sm"></div>
-
-      <!-- VIEW 1: STUDENT AUTH PANEL (REGISTER + LOGIN + GOOGLE INSIDE THE PANEL) -->
-      <div id="student-auth-view" class="max-w-xl mx-auto bg-white text-slate-900 rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-8">
-        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 mb-6">
-          <button id="auth-tab-register" type="button" class="py-2.5 rounded-xl bg-white text-slate-900 font-black text-xs sm:text-sm shadow-sm transition">
-            حساب طالب جديد
-          </button>
-          <button id="auth-tab-login" type="button" class="py-2.5 rounded-xl text-slate-600 hover:text-slate-900 font-bold text-xs sm:text-sm transition">
-            لدي حساب بالفعل (دخول)
-          </button>
-        </div>
-
-        <!-- Register Form -->
-        <form id="student-register-form" class="space-y-4">
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">اسم الطالب ثلاثي بالكامل <span class="text-rose-500">*</span></label>
-            <input type="text" id="reg-full-name" required placeholder="مثال: ياسين أحمد محمود" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500">
-            <p class="text-[11px] text-slate-400 mt-1">يشترط كتابة الاسم ثلاثياً على الأقل (3 أسماء)</p>
-          </div>
-
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">رقم ولي الأمر (واتساب متاح) <span class="text-rose-500">*</span></label>
-            <input type="tel" id="reg-parent-phone" required dir="ltr" placeholder="+966 50 123 4567" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left font-mono font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-black text-slate-700 mb-1">القسم الدراسي</label>
-              <select id="reg-track" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                <option value="قسم المنهج العربي">قسم المنهج العربي</option>
-                <option value="قسم اللغات والتجريبي">قسم اللغات والتجريبي</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-black text-slate-700 mb-1">الصف الدراسي</label>
-              <select id="reg-grade" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                <option value="الصف الأول الابتدائي">الأول الابتدائي</option>
-                <option value="الصف الثاني الابتدائي">الثاني الابتدائي</option>
-                <option value="الصف الثالث الابتدائي">الثالث الابتدائي</option>
-                <option value="الصف الرابع الابتدائي">الرابع الابتدائي</option>
-                <option value="الصف الخامس الابتدائي">الخامس الابتدائي</option>
-                <option value="الصف السادس الابتدائي">السادس الابتدائي</option>
-                <option value="الأول الإعدادي">الأول الإعدادي</option>
-                <option value="الثاني الإعدادي">الثاني الإعدادي</option>
-                <option value="الثالث الإعدادي">الثالث الإعدادي</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">الباقة المطلوبة</label>
-            <select id="reg-package" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-              <option value="باقة المواد الأساسية">1. باقة المواد الأساسية فقط</option>
-              <option value="الباقة المتكاملة + القرآن الكريم">2. الباقة المتكاملة + تحفيظ القرآن</option>
-              <option value="باقة VIP + كورس المستثمر الصغير">3. باقة VIP + القرآن + المستثمر الصغير</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">البريد الإلكتروني <span class="text-rose-500">*</span></label>
-            <input type="email" id="reg-email" required dir="ltr" placeholder="student@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-rose-500">
-          </div>
-
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">كلمة المرور (6 أحرف على الأقل) <span class="text-rose-500">*</span></label>
-            <div class="relative">
-              <input type="password" id="reg-password" required minlength="6" dir="ltr" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-rose-500">
-              <button type="button" class="toggle-pwd-btn absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-900" data-target="reg-password">إظهار</button>
-            </div>
-          </div>
-
-          <div id="register-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
-
-          <button id="reg-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-lg shadow-rose-500/25 transition">
-            إنشاء حساب الطالب الآن ←
-          </button>
-        </form>
-
-        <!-- Login Form -->
-        <form id="student-login-form" class="hidden space-y-4">
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">البريد الإلكتروني</label>
-            <input type="email" id="login-email" required dir="ltr" placeholder="student@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-teal-600">
-          </div>
-
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">كلمة المرور</label>
-            <div class="relative">
-              <input type="password" id="login-password" required dir="ltr" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-teal-600">
-              <button type="button" class="toggle-pwd-btn absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-900" data-target="login-password">إظهار</button>
-            </div>
-          </div>
-
-          <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
-
-          <button id="login-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm shadow-lg transition">
-            تسجيل الدخول لحساب الطالب ←
-          </button>
-        </form>
-
-        <!-- Google Login Inside Student Panel -->
-        <div class="relative flex items-center justify-center my-5">
-          <div class="border-t border-slate-200 w-full"></div>
-          <span class="bg-white px-3 text-xs font-bold text-slate-400 whitespace-nowrap">أو عبر حساب Google</span>
-          <div class="border-t border-slate-200 w-full"></div>
-        </div>
-
-        <button id="google-signin-btn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-300 font-black text-sm shadow-sm transition flex items-center justify-center gap-3">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-          </svg>
-          <span>التسجيل أو الدخول بحساب Google</span>
-        </button>
-
-        <div id="google-status-hint" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold leading-relaxed"></div>
-      </div>
-
-      <!-- VIEW 2: COMPLETE GOOGLE PROFILE (TRIPLE NAME + PARENT PHONE) -->
-      <div id="student-complete-profile-view" class="hidden max-w-xl mx-auto bg-white text-slate-900 rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-8">
-        <div class="text-center mb-6">
-          <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-black mb-3">
-            ✅ تم الربط بحساب Google بنجاح
-          </span>
-          <h3 class="text-2xl font-black text-slate-900 mb-2">استكمال بيانات الطالب</h3>
-          <p class="text-xs sm:text-sm text-slate-500 font-medium">
-            يرجى إدخال اسم الطالب ثلاثياً ورقم ولي الأمر لإكمال تسجيلك في اللوحة.
-          </p>
-        </div>
-
-        <form id="complete-profile-form" class="space-y-4">
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">اسم الطالب ثلاثي <span class="text-rose-500">*</span></label>
-            <input type="text" id="comp-full-name" required placeholder="مثال: سارة محمد إبراهيم" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold">
-          </div>
-
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">رقم ولي الأمر (واتساب) <span class="text-rose-500">*</span></label>
-            <input type="tel" id="comp-parent-phone" required dir="ltr" placeholder="+966 50 123 4567" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left font-mono font-bold">
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-black text-slate-700 mb-1">القسم</label>
-              <select id="comp-track" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                <option value="قسم المنهج العربي">قسم المنهج العربي</option>
-                <option value="قسم اللغات والتجريبي">قسم اللغات والتجريبي</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-black text-slate-700 mb-1">الصف الدراسي</label>
-              <select id="comp-grade" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                <option value="الصف الأول الابتدائي">الأول الابتدائي</option>
-                <option value="الصف الثاني الابتدائي">الثاني الابتدائي</option>
-                <option value="الصف الثالث الابتدائي">الثالث الابتدائي</option>
-                <option value="الصف الرابع الابتدائي">الرابع الابتدائي</option>
-                <option value="الصف الخامس الابتدائي">الخامس الابتدائي</option>
-                <option value="الصف السادس الابتدائي">السادس الابتدائي</option>
-                <option value="الأول الإعدادي">الأول الإعدادي</option>
-                <option value="الثاني الإعدادي">الثاني الإعدادي</option>
-                <option value="الثالث الإعدادي">الثالث الإعدادي</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">الباقة المطلوبة</label>
-            <select id="comp-package" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-              <option value="باقة المواد الأساسية">1. باقة المواد الأساسية فقط</option>
-              <option value="الباقة المتكاملة + القرآن الكريم">2. الباقة المتكاملة + تحفيظ القرآن</option>
-              <option value="باقة VIP + كورس المستثمر الصغير">3. باقة VIP + القرآن + المستثمر الصغير</option>
-            </select>
-          </div>
-
-          <div id="comp-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button id="comp-submit-btn" type="submit" class="flex-1 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm shadow-lg transition">
-              حفظ بيانات الطالب والمتابعة ←
-            </button>
-            <button id="comp-logout-btn" type="button" class="px-4 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
-              خروج
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- VIEW 3: LOGGED-IN STUDENT DASHBOARD (LOCKED UNTIL PAID, VIDEOS/SESSIONS ONLY WHEN PAID) -->
-      <div id="student-dashboard-view" class="hidden space-y-6">
-
-        <!-- Student Summary Bar -->
-        <div class="bg-white text-slate-900 rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <h3 id="dash-student-name" class="text-xl font-black text-slate-900">الطالب</h3>
-              <span id="dash-payment-badge" class="px-3 py-1 rounded-full text-xs font-black bg-amber-50 text-amber-800 border border-amber-200">
-                🔒 بانتظار تأكيد الدفع
-              </span>
-            </div>
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 font-bold">
-              <span>📱 ولي الأمر: <span id="dash-parent-phone" dir="ltr" class="font-mono text-slate-900"></span></span>
-              <span>📚 القسم: <span id="dash-track" class="text-slate-900"></span></span>
-              <span>🎁 الباقة: <span id="dash-package" class="text-rose-600"></span></span>
-              <span id="dash-email" dir="ltr" class="text-slate-400"></span>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="refresh-payment-status-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
-              🔄 تحديث حالة الدفع
-            </button>
-            <button id="student-logout-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition">
-              تسجيل الخروج
-            </button>
-          </div>
-        </div>
-
-        <!-- UNPAID GATE: ONLY TRACKS & PACKAGES ALLOWED, ZERO VIDEOS SHOWN -->
-        <div id="payment-locked-panel" class="hidden bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-7 sm:p-10 text-center">
-          <div class="w-16 h-16 rounded-2xl bg-amber-400/20 text-amber-300 border border-amber-400/30 flex items-center justify-center text-3xl mx-auto mb-4">
-            🔒
-          </div>
-          <h3 class="text-xl sm:text-2xl font-black text-white mb-2">
-            الكورسات والفيديوهات مغلقة حتى تأكيد الدفع
-          </h3>
-          <p class="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed mb-6">
-            تم تسجيل حسابك بنجاح! يمكنك حالياً استعراض <strong>الأقسام والباقات فقط</strong> بالصفحة، وبمجرد سداد رسوم الاشتراك وتفعيل الإدارة لحسابك ستظهر هنا جميع الفيديوهات وروابط السيشنات فوراً.
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <a id="locked-whatsapp-pay-btn" href="#" target="_blank" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg transition">
-              تواصل عبر واتساب لتأكيد الدفع وتفعيل الكورسات
-            </a>
-            <a href="#tracks" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition">
-              عرض الأقسام
-            </a>
-            <a href="#packages" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition">
-              عرض الباقات
-            </a>
-          </div>
-        </div>
-
-        <!-- PAID CLASSROOM: VIDEOS & LIVE SESSIONS LOADED FROM SUPABASE WITH RLS -->
-        <div id="paid-classroom-panel" class="hidden space-y-8 text-slate-900">
-          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black mb-1">
-                  ✅ اشتراك مدفوع ومفعّل
-                </span>
-                <h3 class="text-2xl font-black text-slate-900">مكتبة فيديوهات الكورسات 🎬</h3>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button class="video-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white font-black text-xs transition" data-track="all">الكل</button>
-                <button class="video-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs transition" data-track="arabic_track">عربي</button>
-                <button class="video-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs transition" data-track="languages_track">لغات</button>
-                <button class="video-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs transition" data-track="quran_track">قرآن</button>
-                <button class="video-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-amber-700 font-bold text-xs transition" data-track="vip_investor">المستثمر الصغير</button>
-              </div>
-            </div>
-
-            <div id="course-videos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <!-- Loaded ONLY for paid students -->
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
-            <div>
-              <h3 class="text-2xl font-black text-slate-900">روابط الحصص المباشرة الخاصة بك 🔴</h3>
-              <p class="text-xs text-slate-500 font-semibold mt-1">روابط الدخول المباشر عبر Zoom وGoogle Meet</p>
-            </div>
-            <div id="paid-live-sessions-list" class="space-y-3">
-              <!-- Loaded ONLY for paid students -->
-            </div>
-          </div>
         </div>
 
       </div>
@@ -1219,8 +910,8 @@
         <button class="open-enroll-btn btn-shimmer px-8 py-4 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-base shadow-2xl transition transform hover:-translate-y-1">
           احجز حصة تجريبية مجانية الآن 🚀
         </button>
-        <a href="#live-sessions" class="px-7 py-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-black text-base transition flex items-center gap-2 shadow-lg">
-          <span>دخول روابط السيشنات الحية 🔴</span>
+        <a href="#packages" class="px-7 py-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-black text-base transition flex items-center gap-2 shadow-lg">
+          <span>استعراض الباقات الدراسية</span>
         </a>
       </div>
     </div>
@@ -1250,7 +941,7 @@
             <li><a href="#learning-journey" class="hover:text-white transition">رحلة التفوق ✨</a></li>
             <li><a href="#tracks" class="hover:text-rose-400 transition">قسم المنهج العربي</a></li>
             <li><a href="#tracks" class="hover:text-teal-400 transition">قسم اللغات والتجريبي</a></li>
-            <li><a href="#live-sessions" class="hover:text-rose-400 transition font-bold">بوابة السيشنات Live</a></li>
+            <li><a href="#packages" class="hover:text-rose-400 transition font-bold">باقات الاشتراك</a></li>
           </ul>
         </div>
 
@@ -1428,8 +1119,293 @@
     </div>
   </div>
 
+  <!-- ================= STUDENT PORTAL MODAL (TOP LOGIN ONLY - NO PAGE DUPLICATION) ================= -->
+  <div id="student-portal-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-200 max-h-[92vh] overflow-y-auto text-slate-900">
+      <button id="close-student-portal-btn" type="button" class="close-student-portal-btn absolute top-5 left-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+        ✕
+      </button>
+
+      <!-- Portal Toast -->
+      <div id="portal-toast" class="hidden mb-5 p-3.5 rounded-2xl text-xs sm:text-sm font-bold shadow-sm"></div>
+
+      <!-- VIEW 1: REGISTER / LOGIN / GOOGLE INSIDE SAME STUDENT PANEL -->
+      <div id="student-auth-view">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-black mb-2">
+            🎓 بوابة تسجيل ودخول الطلاب
+          </span>
+          <h3 class="text-2xl font-black text-slate-900">حساب الطالب</h3>
+          <p class="text-xs text-slate-500 font-medium mt-1">
+            تصفح الأقسام والباقات متاح للجميع — وتُفتح الفيديوهات والكورسات فور تأكيد الدفع.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 mb-6">
+          <button id="auth-tab-register" type="button" class="py-2.5 rounded-xl bg-white text-slate-900 font-black text-xs sm:text-sm shadow-sm transition">
+            حساب طالب جديد
+          </button>
+          <button id="auth-tab-login" type="button" class="py-2.5 rounded-xl text-slate-600 hover:text-slate-900 font-bold text-xs sm:text-sm transition">
+            تسجيل الدخول
+          </button>
+        </div>
+
+        <!-- Register Form -->
+        <form id="student-register-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">اسم الطالب ثلاثي بالكامل <span class="text-rose-500">*</span></label>
+            <input type="text" id="reg-full-name" required placeholder="مثال: ياسين أحمد محمود" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500">
+            <p class="text-[11px] text-slate-400 mt-1">يشترط كتابة الاسم ثلاثياً على الأقل (3 أسماء)</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">رقم ولي الأمر (واتساب متاح) <span class="text-rose-500">*</span></label>
+            <input type="tel" id="reg-parent-phone" required dir="ltr" placeholder="+966 50 123 4567" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left font-mono font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-black text-slate-700 mb-1">القسم الدراسي</label>
+              <select id="reg-track" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="قسم المنهج العربي">قسم المنهج العربي</option>
+                <option value="قسم اللغات والتجريبي">قسم اللغات والتجريبي</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-black text-slate-700 mb-1">الصف الدراسي</label>
+              <select id="reg-grade" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="الصف الأول الابتدائي">الأول الابتدائي</option>
+                <option value="الصف الثاني الابتدائي">الثاني الابتدائي</option>
+                <option value="الصف الثالث الابتدائي">الثالث الابتدائي</option>
+                <option value="الصف الرابع الابتدائي">الرابع الابتدائي</option>
+                <option value="الصف الخامس الابتدائي">الخامس الابتدائي</option>
+                <option value="الصف السادس الابتدائي">السادس الابتدائي</option>
+                <option value="الأول الإعدادي">الأول الإعدادي</option>
+                <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">الباقة المطلوبة</label>
+            <select id="reg-package" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="باقة المواد الأساسية">1. باقة المواد الأساسية فقط</option>
+              <option value="الباقة المتكاملة + القرآن الكريم">2. الباقة المتكاملة + تحفيظ القرآن</option>
+              <option value="باقة VIP + كورس المستثمر الصغير">3. باقة VIP + القرآن + المستثمر الصغير</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">البريد الإلكتروني <span class="text-rose-500">*</span></label>
+            <input type="email" id="reg-email" required dir="ltr" placeholder="student@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-rose-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">كلمة المرور (6 أحرف على الأقل) <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <input type="password" id="reg-password" required minlength="6" dir="ltr" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <button type="button" class="toggle-pwd-btn absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-900" data-target="reg-password">إظهار</button>
+            </div>
+          </div>
+
+          <div id="register-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+          <button id="reg-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-lg shadow-rose-500/25 transition">
+            إنشاء حساب الطالب الآن ←
+          </button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="student-login-form" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">البريد الإلكتروني</label>
+            <input type="email" id="login-email" required dir="ltr" placeholder="student@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-teal-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">كلمة المرور</label>
+            <div class="relative">
+              <input type="password" id="login-password" required dir="ltr" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <button type="button" class="toggle-pwd-btn absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-900" data-target="login-password">إظهار</button>
+            </div>
+          </div>
+
+          <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+          <button id="login-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm shadow-lg transition">
+            تسجيل الدخول لحساب الطالب ←
+          </button>
+        </form>
+
+        <!-- Google Login Inside Student Panel -->
+        <div class="relative flex items-center justify-center my-5">
+          <div class="border-t border-slate-200 w-full"></div>
+          <span class="bg-white px-3 text-xs font-bold text-slate-400 whitespace-nowrap">أو عبر حساب Google</span>
+          <div class="border-t border-slate-200 w-full"></div>
+        </div>
+
+        <button id="google-signin-btn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-300 font-black text-sm shadow-sm transition flex items-center justify-center gap-3">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>التسجيل أو الدخول بحساب Google</span>
+        </button>
+
+        <div id="google-status-hint" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold leading-relaxed"></div>
+      </div>
+
+      <!-- VIEW 2: COMPLETE GOOGLE PROFILE (TRIPLE NAME + PARENT PHONE) -->
+      <div id="student-complete-profile-view" class="hidden">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-black mb-2">
+            ✅ تم الربط بحساب Google بنجاح
+          </span>
+          <h3 class="text-2xl font-black text-slate-900">استكمال بيانات الطالب</h3>
+          <p class="text-xs text-slate-500 font-medium mt-1">
+            يرجى إدخال اسم الطالب ثلاثياً ورقم ولي الأمر لإكمال تسجيلك.
+          </p>
+        </div>
+
+        <form id="complete-profile-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">اسم الطالب ثلاثي <span class="text-rose-500">*</span></label>
+            <input type="text" id="comp-full-name" required placeholder="مثال: سارة محمد إبراهيم" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold">
+          </div>
+
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">رقم ولي الأمر (واتساب) <span class="text-rose-500">*</span></label>
+            <input type="tel" id="comp-parent-phone" required dir="ltr" placeholder="+966 50 123 4567" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-left font-mono font-bold">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-black text-slate-700 mb-1">القسم</label>
+              <select id="comp-track" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="قسم المنهج العربي">قسم المنهج العربي</option>
+                <option value="قسم اللغات والتجريبي">قسم اللغات والتجريبي</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-black text-slate-700 mb-1">الصف الدراسي</label>
+              <select id="comp-grade" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="الصف الأول الابتدائي">الأول الابتدائي</option>
+                <option value="الصف الثاني الابتدائي">الثاني الابتدائي</option>
+                <option value="الصف الثالث الابتدائي">الثالث الابتدائي</option>
+                <option value="الصف الرابع الابتدائي">الرابع الابتدائي</option>
+                <option value="الصف الخامس الابتدائي">الخامس الابتدائي</option>
+                <option value="الصف السادس الابتدائي">السادس الابتدائي</option>
+                <option value="الأول الإعدادي">الأول الإعدادي</option>
+                <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-black text-slate-700 mb-1">الباقة المطلوبة</label>
+            <select id="comp-package" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="باقة المواد الأساسية">1. باقة المواد الأساسية فقط</option>
+              <option value="الباقة المتكاملة + القرآن الكريم">2. الباقة المتكاملة + تحفيظ القرآن</option>
+              <option value="باقة VIP + كورس المستثمر الصغير">3. باقة VIP + القرآن + المستثمر الصغير</option>
+            </select>
+          </div>
+
+          <div id="comp-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="comp-submit-btn" type="submit" class="flex-1 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm shadow-lg transition">
+              حفظ بيانات الطالب والمتابعة ←
+            </button>
+            <button id="comp-logout-btn" type="button" class="px-4 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+              خروج
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- VIEW 3: LOGGED-IN STUDENT DASHBOARD (LOCKED UNTIL PAID, VIDEOS/SESSIONS ONLY WHEN PAID) -->
+      <div id="student-dashboard-view" class="hidden space-y-6">
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 id="dash-student-name" class="text-lg font-black text-slate-900">الطالب</h3>
+              <span id="dash-payment-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-50 text-amber-800 border border-amber-200">
+                🔒 بانتظار تأكيد الدفع
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 font-bold">
+              <span>📱 <span id="dash-parent-phone" dir="ltr" class="font-mono text-slate-900"></span></span>
+              <span>📚 <span id="dash-track" class="text-slate-900"></span></span>
+              <span>🎁 <span id="dash-package" class="text-rose-600"></span></span>
+              <span id="dash-email" dir="ltr" class="text-slate-400"></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="refresh-payment-status-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-bold text-xs transition">
+              🔄 تحديث الدفع
+            </button>
+            <button id="student-logout-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition">
+              خروج
+            </button>
+          </div>
+        </div>
+
+        <!-- UNPAID GATE: ONLY TRACKS & PACKAGES ALLOWED -->
+        <div id="payment-locked-panel" class="hidden rounded-2xl border-2 border-amber-200 bg-amber-50/40 p-6 sm:p-8 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto mb-3">
+            🔒
+          </div>
+          <h4 class="text-lg sm:text-xl font-black text-slate-900 mb-2">
+            الكورسات والفيديوهات مغلقة حتى تأكيد الدفع
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed mb-5">
+            تم تسجيل حسابك بنجاح! يمكنك تصفح <strong>الأقسام والباقات فقط</strong>، وبمجرد سداد رسوم الاشتراك وتفعيل الإدارة لحسابك ستظهر هنا جميع الفيديوهات وروابط السيشنات فوراً.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <a id="locked-whatsapp-pay-btn" href="#" target="_blank" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow-md transition">
+              تواصل واتساب لتأكيد الدفع وتفعيل الكورسات
+            </a>
+            <a href="#tracks" class="close-student-portal-btn px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-bold text-xs transition">
+              عرض الأقسام
+            </a>
+            <a href="#packages" class="close-student-portal-btn px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-bold text-xs transition">
+              عرض الباقات
+            </a>
+          </div>
+        </div>
+
+        <!-- PAID CLASSROOM: VIDEOS & LIVE SESSIONS LOADED FROM SUPABASE WITH RLS -->
+        <div id="paid-classroom-panel" class="hidden space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h4 class="text-lg font-black text-slate-900">مكتبة فيديوهات الكورسات 🎬</h4>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button class="video-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white font-black text-xs transition" data-track="all">الكل</button>
+                <button class="video-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs transition" data-track="arabic_track">عربي</button>
+                <button class="video-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs transition" data-track="languages_track">لغات</button>
+                <button class="video-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs transition" data-track="quran_track">قرآن</button>
+                <button class="video-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-amber-700 font-bold text-xs transition" data-track="vip_investor">المستثمر الصغير</button>
+              </div>
+            </div>
+            <div id="course-videos-grid" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-slate-200">
+            <h4 class="text-lg font-black text-slate-900">روابط الحصص المباشرة 🔴</h4>
+            <div id="paid-live-sessions-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Video Player Modal (Paid Students Only) -->
-  <div id="video-player-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div id="video-player-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative">
       <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between gap-3">
         <div>
