@@ -30,6 +30,25 @@ CREATE POLICY "Allow public insert on enrollments"
   TO anon, authenticated
   WITH CHECK (true);
 
+-- Allow ONLY the verified Admin user to view, update, and delete enrollments
+GRANT SELECT, UPDATE, DELETE ON TABLE public.enrollments TO authenticated;
+
+DROP POLICY IF EXISTS "Admin full read on enrollments" ON public.enrollments;
+CREATE POLICY "Admin full read on enrollments"
+  ON public.enrollments FOR SELECT TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com');
+
+DROP POLICY IF EXISTS "Admin update on enrollments" ON public.enrollments;
+CREATE POLICY "Admin update on enrollments"
+  ON public.enrollments FOR UPDATE TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com');
+
+DROP POLICY IF EXISTS "Admin delete on enrollments" ON public.enrollments;
+CREATE POLICY "Admin delete on enrollments"
+  ON public.enrollments FOR DELETE TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com');
+
 -- 2. Live Sessions Table (بوابة روابط السيشنات المباشرة)
 CREATE TABLE IF NOT EXISTS public.live_sessions (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -56,6 +75,30 @@ CREATE POLICY "Allow public read active live_sessions"
   FOR SELECT
   TO anon, authenticated
   USING (is_active = true);
+
+-- Allow ONLY the verified Admin user to manage all live_sessions
+GRANT INSERT, UPDATE, DELETE ON TABLE public.live_sessions TO authenticated;
+
+DROP POLICY IF EXISTS "Admin read all live_sessions" ON public.live_sessions;
+CREATE POLICY "Admin read all live_sessions"
+  ON public.live_sessions FOR SELECT TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com');
+
+DROP POLICY IF EXISTS "Admin insert live_sessions" ON public.live_sessions;
+CREATE POLICY "Admin insert live_sessions"
+  ON public.live_sessions FOR INSERT TO authenticated
+  WITH CHECK ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com');
+
+DROP POLICY IF EXISTS "Admin update live_sessions" ON public.live_sessions;
+CREATE POLICY "Admin update live_sessions"
+  ON public.live_sessions FOR UPDATE TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com');
+
+DROP POLICY IF EXISTS "Admin delete live_sessions" ON public.live_sessions;
+CREATE POLICY "Admin delete live_sessions"
+  ON public.live_sessions FOR DELETE TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'admin@fialmadrasa.com');
 
 -- Seed initial live sessions (safe to run once; clears and inserts if empty)
 INSERT INTO public.live_sessions (track_key, subject, teacher, session_time, status, room, meeting_link, passcode, sort_order)
