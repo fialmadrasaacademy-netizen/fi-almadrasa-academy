@@ -252,20 +252,20 @@ function initLiveSessionsPortal() {
     sessionListContainer.innerHTML = list.map((item) => {
       const isLive = item.status === 'live';
       return `
-        <div class="session-row p-4 sm:p-5 rounded-2xl bg-white border ${isLive ? 'border-orange-300 shadow-md ring-2 ring-orange-400/20' : 'border-orange-100'} flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="session-row p-4 sm:p-5 rounded-2xl bg-white border ${isLive ? 'border-pink-400 shadow-md ring-2 ring-pink-400/25' : 'border-slate-200'} flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex items-start sm:items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl flex-shrink-0 ${isLive ? 'bg-orange-500 text-white' : 'bg-sky-50 text-sky-600 border border-sky-100'} flex items-center justify-center font-black text-xl shadow-sm">
+            <div class="w-12 h-12 rounded-2xl flex-shrink-0 ${isLive ? 'bg-[#E9356E] text-white' : 'bg-[#FEF9C3] text-[#0F2557] border border-yellow-300'} flex items-center justify-center font-black text-xl shadow-sm">
               ${isLive ? '🔴' : '⏳'}
             </div>
             <div>
               <div class="flex items-center gap-2 mb-1">
-                <span class="font-black text-slate-900 text-base">${item.subject}</span>
+                <span class="font-black text-[#0F2557] text-base">${item.subject}</span>
                 ${isLive ? `
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-orange-100 text-orange-700 animate-pulse">
-                    <span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span> جارية الآن
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pink-100 text-[#E9356E] animate-pulse">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E9356E]"></span> جارية الآن
                   </span>
                 ` : `
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-100">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
                     مجدولة اليوم
                   </span>
                 `}
@@ -273,7 +273,7 @@ function initLiveSessionsPortal() {
               <div class="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-slate-500 font-semibold">
                 <span>👨‍🏫 ${item.teacher}</span>
                 <span>•</span>
-                <span class="text-orange-600 font-bold">⏰ ${item.time}</span>
+                <span class="text-[#7C3AED] font-bold">⏰ ${item.time}</span>
                 <span>•</span>
                 <span>📍 ${item.room}</span>
               </div>
@@ -281,7 +281,7 @@ function initLiveSessionsPortal() {
           </div>
 
           <div class="flex items-center gap-2.5">
-            <button class="join-session-btn w-full md:w-auto px-5 py-2.5 rounded-xl ${isLive ? 'bg-orange-500 hover:bg-orange-600 text-white font-black shadow-lg shadow-orange-500/25' : 'bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold'} text-xs sm:text-sm transition flex items-center justify-center gap-2"
+            <button class="join-session-btn w-full md:w-auto px-5 py-2.5 rounded-xl ${isLive ? 'bg-[#E9356E] hover:bg-pink-700 text-white font-black shadow-lg shadow-pink-500/25' : 'bg-[#0F2557] hover:bg-blue-950 text-white font-bold'} text-xs sm:text-sm transition flex items-center justify-center gap-2"
               data-subject="${item.subject}"
               data-teacher="${item.teacher}"
               data-room="${item.room}"
@@ -583,10 +583,10 @@ function initPackagesToggle() {
   cycleBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       cycleBtns.forEach(b => {
-        b.classList.remove('bg-orange-500', 'text-white', 'shadow-md');
+        b.classList.remove('bg-[#E9356E]', 'text-white', 'shadow-md');
         b.classList.add('text-slate-600');
       });
-      btn.classList.add('bg-orange-500', 'text-white', 'shadow-md');
+      btn.classList.add('bg-[#E9356E]', 'text-white', 'shadow-md');
       btn.classList.remove('text-slate-600');
 
       const cycle = btn.getAttribute('data-cycle');

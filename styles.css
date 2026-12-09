@@ -1,15 +1,18 @@
-/* Fi Almadrasa Academy - Clean White, Warm Orange & Subtle Blue Palette */
+/* Fi Almadrasa Academy - Classroom Poster Palette (Navy, Berry Pink, Sunny Yellow, Teal, Purple, Red, Green on Warm Paper) */
 
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap');
 
 :root {
-  --brand-white: #FFFFFF;
-  --brand-soft: #FFFBF7;
-  --brand-orange: #F97316;
-  --brand-orange-dark: #EA580C;
-  --brand-orange-light: #FFF7ED;
-  --subtle-blue: #0284C7;
-  --subtle-blue-light: #F0F9FF;
+  --poster-paper: #FFFDF8;
+  --poster-notebook: #FBF7EE;
+  --poster-navy: #0F2557;
+  --poster-pink: #E9356E;
+  --poster-yellow: #FACC15;
+  --poster-yellow-soft: #FEF08A;
+  --poster-teal: #0D9488;
+  --poster-red: #EF4444;
+  --poster-purple: #7C3AED;
+  --poster-green: #22C55E;
 }
 
 * {
@@ -21,19 +24,19 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar in Warm Orange */
+/* Custom scrollbar in Berry Pink */
 ::-webkit-scrollbar {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #fff7ed;
+  background: #fbf7ee;
 }
 ::-webkit-scrollbar-thumb {
-  background: #fdba74;
+  background: #f472b6;
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f97316;
+  background: #e9356e;
 }
 
 @keyframes softFloat {
@@ -67,10 +70,10 @@ html {
 
 @keyframes trophyGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.35));
+    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55));
   }
   50% {
-    filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.7));
+    filter: drop-shadow(0 0 18px rgba(233, 53, 110, 0.5));
   }
 }
 
@@ -90,50 +93,57 @@ html {
   animation: trophyGlow 2.8s ease-in-out infinite;
 }
 
-/* Clean White + Warm Orange + Subtle Blue Hero Background */
+/* Warm Paper Classroom Hero Background */
 .hero-sunrise-bg {
   background:
-    radial-gradient(circle at 85% 18%, rgba(249, 115, 22, 0.10) 0%, transparent 45%),
-    radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
-    linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
+    radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 12% 82%, rgba(233, 53, 110, 0.12) 0%, transparent 44%),
+    radial-gradient(circle at 48% 50%, rgba(13, 148, 136, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #FFFDF8 0%, #FBF7EE 100%);
 }
 
-/* Clean Ladder Section Backdrop */
+/* Notebook Paper Section Backdrop */
 .ladder-sky-bg {
   background:
-    radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.08) 0%, transparent 42%),
-    radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.07) 0%, transparent 40%),
-    linear-gradient(180deg, #FFFDFB 0%, #FFF7ED 55%, #FFFFFF 100%);
+    radial-gradient(circle at 15% 18%, rgba(34, 197, 94, 0.10) 0%, transparent 35%),
+    radial-gradient(circle at 85% 82%, rgba(250, 204, 21, 0.22) 0%, transparent 45%),
+    linear-gradient(180deg, #FBF7EE 0%, #FFFDF8 55%, #FFF1F5 100%);
 }
 
-/* Warm Soft Orange/Amber Highlight Marker */
+/* Bright Lightbulb Yellow Highlighter */
 .marker-yellow {
-  background: linear-gradient(180deg, transparent 48%, #FFEDD5 48%, #FDBA74 92%, transparent 92%);
+  background: linear-gradient(180deg, transparent 42%, #FEF08A 42%, #FDE047 94%, transparent 94%);
   padding: 0 6px;
   border-radius: 4px;
 }
 
-/* Soft Warm Orange Note Card */
+/* Sticky Note & Pink Ribbon Quote Card */
 .blush-note-card {
-  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
-  border: 2px dashed #FB923C;
-  box-shadow: 0 10px 24px -8px rgba(249, 115, 22, 0.18);
+  background: linear-gradient(135deg, #FFF1F5 0%, #FCE7F3 100%);
+  border: 2px dashed #E9356E;
+  box-shadow: 0 10px 24px -8px rgba(233, 53, 110, 0.2);
 }
 
-/* Clean White & Orange Ladder */
+.sticky-note-yellow {
+  background: #FEF9C3;
+  border: 1.5px solid #FACC15;
+  box-shadow: 0 8px 18px -6px rgba(202, 138, 4, 0.25);
+}
+
+/* Ladder styled with Deep Navy rails & Sunny Yellow active rungs */
 .wooden-ladder {
   position: relative;
-  border-left: 8px solid #EA580C;
-  border-right: 8px solid #EA580C;
+  border-left: 8px solid #0F2557;
+  border-right: 8px solid #0F2557;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 12px 30px -10px rgba(249, 115, 22, 0.15);
+  box-shadow: 0 12px 30px -10px rgba(15, 37, 87, 0.18);
 }
 
 .ladder-rung {
   background: #FFFFFF;
-  border: 1.5px solid #FED7AA;
-  box-shadow: 0 3px 8px rgba(234, 88, 12, 0.07);
+  border: 1.5px solid #E2E8F0;
+  box-shadow: 0 3px 8px rgba(15, 37, 87, 0.06);
   transition: all 0.22s ease;
   cursor: pointer;
 }
@@ -141,13 +151,13 @@ html {
 .ladder-rung:hover,
 .ladder-rung.active-rung {
   transform: scale(1.02);
-  background: #FFF7ED;
-  border-color: #F97316;
-  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.18);
+  background: #FEF9C3;
+  border-color: #E9356E;
+  box-shadow: 0 8px 18px rgba(233, 53, 110, 0.16);
 }
 
 .pattern-dots {
-  background-image: radial-gradient(rgba(249, 115, 22, 0.12) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(15, 37, 87, 0.08) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
 }
 
@@ -157,22 +167,22 @@ html {
 }
 .feature-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 35px -10px rgba(249, 115, 22, 0.14);
+  box-shadow: 0 20px 35px -10px rgba(15, 37, 87, 0.12);
 }
 
 .session-row {
   transition: all 0.2s ease;
 }
 .session-row:hover {
-  background-color: #FFFBF7;
+  background-color: #FFFDF8;
   transform: translateX(-4px);
 }
 
 .session-track-btn.active {
-  background-color: #F97316;
+  background-color: #E9356E;
   color: #FFFFFF;
-  border-color: #EA580C;
-  box-shadow: 0 4px 14px -2px rgba(249, 115, 22, 0.4);
+  border-color: #F472B6;
+  box-shadow: 0 4px 14px -2px rgba(233, 53, 110, 0.45);
 }
 
 /* Accordion */
