@@ -1,29 +1,21 @@
-/* Custom Styling for Fi Almadrasa Academy - Inspired by Logo Palette */
+/* Fi Almadrasa Academy - Sky, Sunrise Peach, Golden Trophy & Fresh Leaf Palette */
 
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap');
 
 :root {
-  /* Exact Logo Colors */
-  --logo-coral: #FF5A43;        /* "في المدرسة" text & heart */
-  --logo-coral-hover: #E4452F;
-  --logo-coral-light: #FFF2EF;
-  --logo-coral-border: #FFD5CE;
-
-  --logo-teal: #009688;         /* "أبناؤنا في الخارج" ribbon & shirts */
-  --logo-teal-dark: #00796B;
-  --logo-teal-deep: #004D40;
-  --logo-teal-light: #E0F7F4;
-  --logo-teal-border: #B2DFDB;
-
-  --logo-sun: #FFB703;          /* The smiling sun & backpacks */
-  --logo-sun-light: #FFF8E1;
-  --logo-sun-border: #FFE082;
-
-  --logo-cream: #FFFDF9;        /* Warm background from the inner circle */
-  --logo-soft-bg: #F4FBF9;
-  
-  --text-main: #1C3038;
-  --text-muted: #5A717B;
+  --sky-blue: #3B82F6;
+  --sky-soft: #60A5FA;
+  --sky-light: #E0F2FE;
+  --sunrise-pink: #F472B6;
+  --sunrise-rose: #FB7185;
+  --sunrise-blush: #FFE4E6;
+  --trophy-gold: #F59E0B;
+  --sun-highlight: #FEF08A;
+  --leaf-green: #22C55E;
+  --lavender: #8B5CF6;
+  --wood-warm: #D97706;
+  --wood-cream: #FFFDF7;
+  --ink-dark: #1E293B;
 }
 
 * {
@@ -35,28 +27,27 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar matching logo teal */
+/* Custom scrollbar in Sky Blue */
 ::-webkit-scrollbar {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f8f7;
+  background: #f0f9ff;
 }
 ::-webkit-scrollbar-thumb {
-  background: #80cbc4;
+  background: #7dd3fc;
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #009688;
+  background: #0284c7;
 }
 
-/* Floating animation */
 @keyframes softFloat {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
   }
 }
 
@@ -80,6 +71,15 @@ html {
   }
 }
 
+@keyframes trophyGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.85));
+  }
+}
+
 .animate-soft-float {
   animation: softFloat 4s ease-in-out infinite;
 }
@@ -92,16 +92,69 @@ html {
   animation: livePulse 1.8s infinite;
 }
 
-/* Hero Background matching Logo Palette */
-.hero-gradient-bg {
-  background: radial-gradient(circle at 85% 15%, rgba(255, 90, 67, 0.09) 0%, transparent 50%),
-              radial-gradient(circle at 15% 85%, rgba(0, 150, 136, 0.12) 0%, transparent 50%),
-              radial-gradient(circle at 50% 50%, rgba(255, 183, 3, 0.06) 0%, transparent 60%),
-              linear-gradient(180deg, #FFFFFF 0%, #F5FBF9 100%);
+.animate-trophy {
+  animation: trophyGlow 2.8s ease-in-out infinite;
+}
+
+/* Sky-to-Sunrise Hero Gradient (Inspired directly by the Success Ladder sunrise sky) */
+.hero-sunrise-bg {
+  background:
+    radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 12% 85%, rgba(251, 146, 60, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 35% 60%, rgba(244, 114, 182, 0.16) 0%, transparent 50%),
+    linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 52%, #FFF1F2 100%);
+}
+
+/* Ladder section sky backdrop */
+.ladder-sky-bg {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(74, 222, 128, 0.14) 0%, transparent 35%),
+    radial-gradient(circle at 85% 85%, rgba(253, 224, 71, 0.25) 0%, transparent 45%),
+    linear-gradient(160deg, #DBEAFE 0%, #EFF6FF 38%, #FCE7F3 78%, #FEF3C7 100%);
+}
+
+/* Yellow highlighter marker like "the best version" */
+.marker-yellow {
+  background: linear-gradient(180deg, transparent 45%, #FEF08A 45%, #FDE047 92%, transparent 92%);
+  padding: 0 6px;
+  border-radius: 4px;
+}
+
+/* Pink blush brush card like "Big dreams take time..." */
+.blush-note-card {
+  background: linear-gradient(135deg, #FFE4E6 0%, #FCE7F3 100%);
+  border: 2px dashed #FDA4AF;
+  box-shadow: 0 10px 25px -8px rgba(244, 114, 182, 0.25);
+}
+
+/* Wooden ladder rails & rungs */
+.wooden-ladder {
+  position: relative;
+  border-left: 10px solid #C28246;
+  border-right: 10px solid #C28246;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 18px rgba(180, 110, 50, 0.15);
+}
+
+.ladder-rung {
+  background: linear-gradient(180deg, #FFFDF9 0%, #F5E6D3 100%);
+  border: 1.5px solid #D9A066;
+  box-shadow: 0 4px 8px rgba(146, 64, 14, 0.12);
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+
+.ladder-rung:hover,
+.ladder-rung.active-rung {
+  transform: scale(1.03);
+  background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%);
+  border-color: #D97706;
+  box-shadow: 0 8px 16px rgba(217, 119, 6, 0.22);
 }
 
 .pattern-dots {
-  background-image: radial-gradient(#b2dfdb 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(59, 130, 246, 0.16) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
 }
 
@@ -111,29 +164,22 @@ html {
 }
 .feature-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 35px -10px rgba(0, 150, 136, 0.12);
-  border-color: #80cbc4;
+  box-shadow: 0 20px 35px -10px rgba(59, 130, 246, 0.14);
 }
 
 .session-row {
   transition: all 0.2s ease;
 }
 .session-row:hover {
-  background-color: #F0FDF4;
+  background-color: #F0F9FF;
   transform: translateX(-4px);
 }
 
-/* Tab active state */
-.tab-btn.active {
-  background-color: #009688;
-  color: white;
-  box-shadow: 0 4px 14px -2px rgba(0, 150, 136, 0.4);
-}
-
 .session-track-btn.active {
-  background-color: #004D40;
-  color: white;
-  box-shadow: 0 4px 12px -2px rgba(0, 77, 64, 0.35);
+  background-color: #F59E0B;
+  color: #1E293B;
+  border-color: #FBBF24;
+  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.45);
 }
 
 /* Accordion */
@@ -149,10 +195,4 @@ html {
 }
 .faq-item.open .faq-icon {
   transform: rotate(180deg);
-}
-
-/* Logo ribbon inspired badge */
-.logo-ribbon-badge {
-  background: linear-gradient(135deg, #009688 0%, #00796B 100%);
-  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.25);
 }

@@ -67,6 +67,7 @@ async function saveEnrollmentToSupabase(payload) {
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
+  initSuccessLadder();
   initLiveSessionsPortal();
   initAcademicTracks();
   initYoungInvestorGame();
@@ -355,11 +356,9 @@ function initLiveSessionsPortal() {
   trackBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       trackBtns.forEach(b => {
-        b.classList.remove('active', 'bg-slate-900', 'text-white');
-        b.classList.add('bg-white', 'text-slate-700');
+        b.classList.remove('active');
       });
-      btn.classList.add('active', 'bg-slate-900', 'text-white');
-      btn.classList.remove('bg-white', 'text-slate-700');
+      btn.classList.add('active');
       const track = btn.getAttribute('data-track');
       renderSessions(track);
     });
@@ -584,10 +583,10 @@ function initPackagesToggle() {
   cycleBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       cycleBtns.forEach(b => {
-        b.classList.remove('bg-teal-600', 'text-white', 'shadow-md');
+        b.classList.remove('bg-sky-600', 'text-white', 'shadow-md');
         b.classList.add('text-slate-600');
       });
-      btn.classList.add('bg-teal-600', 'text-white', 'shadow-md');
+      btn.classList.add('bg-sky-600', 'text-white', 'shadow-md');
       btn.classList.remove('text-slate-600');
 
       const cycle = btn.getAttribute('data-cycle');
@@ -741,4 +740,64 @@ function initCountdownTimer() {
     minutesEl.textContent = String(m).padStart(2, '0');
     secondsEl.textContent = String(s).padStart(2, '0');
   }, 1000);
+}
+
+// 9. INTERACTIVE SUCCESS LADDER (سُلّم النجاح اليومي)
+const ladderStepsInfo = {
+  success: {
+    badge: '🏆 القمة: النجاح والتفوق',
+    title: 'أصبحتَ أفضل نسخة من نفسك!',
+    desc: 'الوصول للقمة ليس مجرد درجات عالية في امتحانات أبناؤنا في الخارج، بل بناء طالب واثق، منضبط، ومستعد للمستقبل.'
+  },
+  growth: {
+    badge: '🌱 النمو المستمر (Growth)',
+    title: 'تقدُّم بسيط كل يوم يصنع نتائج عظيمة',
+    desc: 'كل حصة مباشرة وكل مسألة تحلّها اليوم تضيف لبنة جديدة في مهاراتك العلمية واللغوية.'
+  },
+  focus: {
+    badge: '🎯 التركيز والانضباط (Focus & Discipline)',
+    title: 'التركيز في خطوات صغيرة متتالية',
+    desc: 'فصولنا الصغيرة التفاعلية تضمن مشاركة كل طالب بتركيز بعيداً عن التشتت.'
+  },
+  patience: {
+    badge: '💪 الصبر وبذل الجهد (Patience & Effort)',
+    title: 'الأحلام الكبيرة تحتاج وقتاً لكنها تستحق',
+    desc: 'نتدرّج مع الطالب خطوة بخطوة مع أوراق العمل والتسجيلات المتاحة ٢٤/٧ للمراجعة بدون ضغط.'
+  },
+  confidence: {
+    badge: '✨ الثقة والاجتهاد (Confidence & Hard Work)',
+    title: 'تشجيع مستمر وثقة في كل محاولة',
+    desc: 'معلمونا يدعمون الطالب نفسياً وتربوياً ليكسر حاجز الخوف من الامتحانات ويشارك بشجاعة.'
+  },
+  dreams: {
+    badge: '❤️ أحلام كبيرة ونسخة أفضل (Dreams & Better Me)',
+    title: 'البداية من حلم جميل ونية صادقة',
+    desc: 'نبدأ مع كل طالب من مستواه الحالي لنكتشف موهبته ونرسم معاً طريق تفوقه أينما كان حول العالم.'
+  }
+};
+
+function initSuccessLadder() {
+  const rungs = document.querySelectorAll('.ladder-rung');
+  const badgeEl = document.getElementById('ladder-detail-badge');
+  const titleEl = document.getElementById('ladder-detail-title');
+  const descEl = document.getElementById('ladder-detail-desc');
+
+  if (!rungs.length || !titleEl) return;
+
+  rungs.forEach(rung => {
+    rung.addEventListener('click', () => {
+      rungs.forEach(r => r.classList.remove('active-rung'));
+      rung.classList.add('active-rung');
+      const key = rung.getAttribute('data-step');
+      const info = ladderStepsInfo[key];
+      if (info) {
+        if (badgeEl) badgeEl.textContent = info.badge;
+        titleEl.textContent = info.title;
+        if (descEl) descEl.textContent = info.desc;
+      }
+      if (key === 'success' && typeof confetti === 'function') {
+        confetti({ particleCount: 55, spread: 70, origin: { y: 0.65 } });
+      }
+    });
+  });
 }
