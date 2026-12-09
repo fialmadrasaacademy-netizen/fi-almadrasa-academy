@@ -1,18 +1,16 @@
-/* Fi Almadrasa Academy - Classroom Poster Palette (Navy, Berry Pink, Sunny Yellow, Teal, Purple, Red, Green on Warm Paper) */
+/* Fi Almadrasa Academy - Modern Premium EdTech Design with Subtle Motion */
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
 
 :root {
-  --poster-paper: #FFFDF8;
-  --poster-notebook: #FBF7EE;
-  --poster-navy: #0F2557;
-  --poster-pink: #E9356E;
-  --poster-yellow: #FACC15;
-  --poster-yellow-soft: #FEF08A;
-  --poster-teal: #0D9488;
-  --poster-red: #EF4444;
-  --poster-purple: #7C3AED;
-  --poster-green: #22C55E;
+  --brand-ink: #0F172A;
+  --brand-navy: #1E293B;
+  --brand-rose: #F43F5E;
+  --brand-rose-hover: #E11D48;
+  --brand-teal: #0D9488;
+  --brand-gold: #F59E0B;
+  --surface-white: #FFFFFF;
+  --surface-soft: #F8FAFC;
 }
 
 * {
@@ -24,36 +22,46 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar in Berry Pink */
+/* Refined minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #fbf7ee;
+  background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
-  background: #f472b6;
-  border-radius: 6px;
+  background: #cbd5e1;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #e9356e;
+  background: #94a3b8;
 }
 
-@keyframes softFloat {
+/* Subtle Modern Animations */
+@keyframes floatGentle {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-8px);
   }
 }
 
-@keyframes gentlePulse {
+@keyframes floatDelayed {
   0%, 100% {
-    transform: scale(1);
+    transform: translateY(0px);
   }
   50% {
-    transform: scale(1.03);
+    transform: translateY(6px);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(-120%);
   }
 }
 
@@ -63,126 +71,138 @@ html {
     transform: scale(1);
   }
   50% {
-    opacity: 0.4;
-    transform: scale(1.15);
+    opacity: 0.45;
+    transform: scale(1.2);
   }
 }
 
-@keyframes trophyGlow {
+@keyframes softBlob {
   0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55));
+    transform: translate(0px, 0px) scale(1);
   }
   50% {
-    filter: drop-shadow(0 0 18px rgba(233, 53, 110, 0.5));
+    transform: translate(12px, -10px) scale(1.04);
   }
 }
 
-.animate-soft-float {
-  animation: softFloat 4s ease-in-out infinite;
+.animate-float-gentle {
+  animation: floatGentle 4.5s ease-in-out infinite;
 }
 
-.animate-pulse-slow {
-  animation: gentlePulse 3s ease-in-out infinite;
+.animate-float-delayed {
+  animation: floatDelayed 5.2s ease-in-out infinite;
 }
 
 .animate-live {
   animation: livePulse 1.8s infinite;
 }
 
-.animate-trophy {
-  animation: trophyGlow 2.8s ease-in-out infinite;
+.animate-blob {
+  animation: softBlob 9s ease-in-out infinite;
 }
 
-/* Warm Paper Classroom Hero Background */
-.hero-sunrise-bg {
-  background:
-    radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.22) 0%, transparent 42%),
-    radial-gradient(circle at 12% 82%, rgba(233, 53, 110, 0.12) 0%, transparent 44%),
-    radial-gradient(circle at 48% 50%, rgba(13, 148, 136, 0.08) 0%, transparent 50%),
-    linear-gradient(180deg, #FFFDF8 0%, #FBF7EE 100%);
-}
-
-/* Notebook Paper Section Backdrop */
-.ladder-sky-bg {
-  background:
-    radial-gradient(circle at 15% 18%, rgba(34, 197, 94, 0.10) 0%, transparent 35%),
-    radial-gradient(circle at 85% 82%, rgba(250, 204, 21, 0.22) 0%, transparent 45%),
-    linear-gradient(180deg, #FBF7EE 0%, #FFFDF8 55%, #FFF1F5 100%);
-}
-
-/* Bright Lightbulb Yellow Highlighter */
-.marker-yellow {
-  background: linear-gradient(180deg, transparent 42%, #FEF08A 42%, #FDE047 94%, transparent 94%);
-  padding: 0 6px;
-  border-radius: 4px;
-}
-
-/* Sticky Note & Pink Ribbon Quote Card */
-.blush-note-card {
-  background: linear-gradient(135deg, #FFF1F5 0%, #FCE7F3 100%);
-  border: 2px dashed #E9356E;
-  box-shadow: 0 10px 24px -8px rgba(233, 53, 110, 0.2);
-}
-
-.sticky-note-yellow {
-  background: #FEF9C3;
-  border: 1.5px solid #FACC15;
-  box-shadow: 0 8px 18px -6px rgba(202, 138, 4, 0.25);
-}
-
-/* Ladder styled with Deep Navy rails & Sunny Yellow active rungs */
-.wooden-ladder {
+/* Button subtle light sweep */
+.btn-shimmer {
   position: relative;
-  border-left: 8px solid #0F2557;
-  border-right: 8px solid #0F2557;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 12px 30px -10px rgba(15, 37, 87, 0.18);
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(120%);
+  animation: shimmerSweep 3.8s ease-in-out infinite;
 }
 
-.ladder-rung {
-  background: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  box-shadow: 0 3px 8px rgba(15, 37, 87, 0.06);
-  transition: all 0.22s ease;
+/* Scroll Reveal Motion */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modern Hero Mesh Surface */
+.hero-modern-bg {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(244, 63, 94, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(13, 148, 136, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.05) 0%, transparent 55%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+/* Subtle grid texture */
+.bg-grid-subtle {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+/* Glassmorphism pill */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
+}
+
+/* Premium Card Hover */
+.premium-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+.premium-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.10);
+}
+
+/* Interactive Journey Step */
+.journey-step-btn {
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
-
-.ladder-rung:hover,
-.ladder-rung.active-rung {
-  transform: scale(1.02);
-  background: #FEF9C3;
-  border-color: #E9356E;
-  box-shadow: 0 8px 18px rgba(233, 53, 110, 0.16);
+.journey-step-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 63, 94, 0.4);
+}
+.journey-step-btn.active-step {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #FFFFFF;
+  border-color: #0F172A;
+  box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.28);
+}
+.journey-step-btn.active-step .step-sub {
+  color: #CBD5E1;
+}
+.journey-step-btn.active-step .step-num {
+  background-color: #F43F5E;
+  color: #FFFFFF;
 }
 
-.pattern-dots {
-  background-image: radial-gradient(rgba(15, 37, 87, 0.08) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
-}
-
-/* Cards & Interactions */
-.feature-card {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.feature-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 35px -10px rgba(15, 37, 87, 0.12);
-}
-
+/* Live Session Row */
 .session-row {
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .session-row:hover {
-  background-color: #FFFDF8;
   transform: translateX(-4px);
+  box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.12);
 }
 
 .session-track-btn.active {
-  background-color: #E9356E;
+  background-color: #F43F5E;
   color: #FFFFFF;
-  border-color: #F472B6;
-  box-shadow: 0 4px 14px -2px rgba(233, 53, 110, 0.45);
+  border-color: #F43F5E;
+  box-shadow: 0 6px 18px -4px rgba(244, 63, 94, 0.45);
 }
 
 /* Accordion */
@@ -198,4 +218,19 @@ html {
 }
 .faq-item.open .faq-icon {
   transform: rotate(180deg);
+}
+
+/* Accessibility: respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-float-delayed,
+  .animate-blob,
+  .btn-shimmer::after {
+    animation: none !important;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

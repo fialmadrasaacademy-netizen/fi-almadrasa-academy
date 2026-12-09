@@ -1,6 +1,6 @@
 /**
  * Fi Almadrasa Academy (أكاديمية في المدرسة - أبناؤنا في الخارج)
- * Educational Support & Tutoring Academy (عربي - لغات - إنترناشونال)
+ * Modern EdTech Experience (منهج عربي • منهج لغات)
  * Connected to Supabase (enrollments + live_sessions)
  */
 
@@ -9,10 +9,6 @@ const SUPABASE_CONFIG = {
   publishableKey: 'sb_publishable_gP5k5XTvb5p_G4evxdlk7Q_fmkdsrsN'
 };
 
-/**
- * Query active live sessions for a given track from Supabase REST API.
- * Falls back gracefully to local defaults if the table isn't created yet.
- */
 async function fetchSessionsFromSupabase(trackKey) {
   try {
     const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/live_sessions?track_key=eq.${encodeURIComponent(trackKey)}&is_active=eq.true&order=sort_order.asc,id.asc`;
@@ -43,9 +39,6 @@ async function fetchSessionsFromSupabase(trackKey) {
   }
 }
 
-/**
- * Save a parent/student trial enrollment record to Supabase REST API.
- */
 async function saveEnrollmentToSupabase(payload) {
   try {
     const response = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/enrollments`, {
@@ -66,16 +59,37 @@ async function saveEnrollmentToSupabase(payload) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initScrollReveal();
   initMobileMenu();
-  initSuccessLadder();
+  initLearningJourney();
   initLiveSessionsPortal();
-  initAcademicTracks();
   initYoungInvestorGame();
   initPackagesToggle();
   initFAQ();
   initEnrollmentModal();
-  initCountdownTimer();
 });
+
+// 0. Subtle Scroll Reveal Motion
+function initScrollReveal() {
+  const targets = document.querySelectorAll('.reveal-up');
+  if (!targets.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  targets.forEach(el => observer.observe(el));
+}
 
 // 1. Mobile Menu
 function initMobileMenu() {
@@ -109,7 +123,7 @@ function initMobileMenu() {
   navLinks.forEach(link => link.addEventListener('click', closeMenu));
 }
 
-// 2. LIVE SESSIONS PORTAL (عربي - لغات - إنترناشونال - المستثمر الصغير)
+// 2. LIVE SESSIONS PORTAL (عربي - لغات - قرآن - المستثمر الصغير)
 const liveSessionsData = {
   arabic_track: [
     {
@@ -169,35 +183,6 @@ const liveSessionsData = {
       passcode: 'LANG2026'
     }
   ],
-  international_track: [
-    {
-      subject: 'مواد الهوية لطلاب International (عربي + دراسات + دين)',
-      teacher: 'أ. حسام الدين عبد الرحيم',
-      time: '05:00 م (بتوقيت مكة / 02:00 ظهراً لندن)',
-      status: 'live',
-      room: 'قاعة الهوية الدولية (Zoom)',
-      link: 'https://zoom.us/j/777000111?pwd=demo',
-      passcode: 'INTL2026'
-    },
-    {
-      subject: 'IGCSE / Cambridge Arabic & Support',
-      teacher: 'Dr. Tarek Youssef',
-      time: '06:30 م (بتوقيت مكة)',
-      status: 'upcoming',
-      room: 'IGCSE Center (Zoom)',
-      link: 'https://zoom.us/j/888111222?pwd=demo',
-      passcode: 'INTL2026'
-    },
-    {
-      subject: 'American Diploma Arabic & Egyptian History Equivalency',
-      teacher: 'أ. نادية سالم',
-      time: '08:00 م (بتوقيت مكة / 12:00 ظهراً نيويورك)',
-      status: 'upcoming',
-      room: 'American Stream Room',
-      link: 'https://meet.google.com/demo-intl',
-      passcode: 'INTL2026'
-    }
-  ],
   quran_track: [
     {
       subject: 'حلقة تحفيظ وتجويد القرآن الكريم (المستوى الأول)',
@@ -252,17 +237,17 @@ function initLiveSessionsPortal() {
     sessionListContainer.innerHTML = list.map((item) => {
       const isLive = item.status === 'live';
       return `
-        <div class="session-row p-4 sm:p-5 rounded-2xl bg-white border ${isLive ? 'border-pink-400 shadow-md ring-2 ring-pink-400/25' : 'border-slate-200'} flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="session-row p-4 sm:p-5 rounded-2xl bg-white border ${isLive ? 'border-rose-300 shadow-md ring-2 ring-rose-500/15' : 'border-slate-200'} flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex items-start sm:items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl flex-shrink-0 ${isLive ? 'bg-[#E9356E] text-white' : 'bg-[#FEF9C3] text-[#0F2557] border border-yellow-300'} flex items-center justify-center font-black text-xl shadow-sm">
+            <div class="w-12 h-12 rounded-2xl flex-shrink-0 ${isLive ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-700'} flex items-center justify-center font-black text-xl shadow-sm">
               ${isLive ? '🔴' : '⏳'}
             </div>
             <div>
               <div class="flex items-center gap-2 mb-1">
-                <span class="font-black text-[#0F2557] text-base">${item.subject}</span>
+                <span class="font-black text-slate-900 text-base">${item.subject}</span>
                 ${isLive ? `
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pink-100 text-[#E9356E] animate-pulse">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#E9356E]"></span> جارية الآن
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-50 text-rose-600 border border-rose-200 animate-pulse">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span> جارية الآن
                   </span>
                 ` : `
                   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
@@ -273,7 +258,7 @@ function initLiveSessionsPortal() {
               <div class="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-slate-500 font-semibold">
                 <span>👨‍🏫 ${item.teacher}</span>
                 <span>•</span>
-                <span class="text-[#7C3AED] font-bold">⏰ ${item.time}</span>
+                <span class="text-slate-700 font-bold">⏰ ${item.time}</span>
                 <span>•</span>
                 <span>📍 ${item.room}</span>
               </div>
@@ -281,7 +266,7 @@ function initLiveSessionsPortal() {
           </div>
 
           <div class="flex items-center gap-2.5">
-            <button class="join-session-btn w-full md:w-auto px-5 py-2.5 rounded-xl ${isLive ? 'bg-[#E9356E] hover:bg-pink-700 text-white font-black shadow-lg shadow-pink-500/25' : 'bg-[#0F2557] hover:bg-blue-950 text-white font-bold'} text-xs sm:text-sm transition flex items-center justify-center gap-2"
+            <button class="join-session-btn w-full md:w-auto px-5 py-2.5 rounded-xl ${isLive ? 'bg-rose-500 hover:bg-rose-600 text-white font-black shadow-lg shadow-rose-500/25' : 'bg-slate-900 hover:bg-slate-800 text-white font-bold'} text-xs sm:text-sm transition flex items-center justify-center gap-2"
               data-subject="${item.subject}"
               data-teacher="${item.teacher}"
               data-room="${item.room}"
@@ -355,9 +340,7 @@ function initLiveSessionsPortal() {
 
   trackBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      trackBtns.forEach(b => {
-        b.classList.remove('active');
-      });
+      trackBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const track = btn.getAttribute('data-track');
       renderSessions(track);
@@ -367,77 +350,84 @@ function initLiveSessionsPortal() {
   renderSessions('arabic_track');
 }
 
-// 3. THE 3 ACADEMIC TRACKS (عربي - لغات - إنترناشونال)
-const tracksData = {
-  arabic: {
-    title: 'قسم المنهج العربي (المدارس الحكومية والخاصة عربي)',
-    desc: 'مخصص للطلاب الدارسين للمنهج المصري باللغة العربية كاملاً. نركز على شرح كل تفاصيل كتاب الوزارة والتدريب على نماذج أسئلة امتحانات السفارات المصرية.',
-    features: [
-      'شرح مبسط لمواد: اللغة العربية، الرياضيات، العلوم، الدراسات الاجتماعية، التربية الدينية، ICT',
-      'تدريب مستمر على حل بنوك الأسئلة وامتحانات الأعوام السابقة',
-      'تأسيس قوي في القواعد النحوية والإملاء والقراءة السريعة',
-      'فصول حية تفاعلية مع تسجيل كامل لكل حصة'
-    ],
-    badge: 'منهج مصري عربي'
+// 3. INTERACTIVE STUDENT LEARNING JOURNEY (رحلة الطالب في الأكاديمية)
+const journeySteps = [
+  {
+    key: 'step1',
+    progress: 25,
+    stars: '⭐',
+    badge: 'الخطوة الأولى • اكتشف أسلوبنا',
+    title: 'حصة تفاعلية مباشرة بدون ملل أو توتر',
+    desc: 'فصول صغيرة العدد يشارك فيها الطالب صوتاً وصورة مع معلم متخصص يشرح بأسلوب قصصي ومشوق يناسب طلاب الخارج، مع تسجيل الحصة كاملة للمراجعة في أي وقت.',
+    parentTip: 'لولي الأمر: راحة نفسية تامة للطفل من أول حصة بدون أي التزام.'
   },
-  languages: {
-    title: 'قسم اللغات والتجريبي (Math, Science & Languages Stream)',
-    desc: 'مخصص لطلاب المدارس الرسمية للغات (تجريبي) والمدارس الخاصة لغات بالخارج. يتم تدريس مادتي Math و Science باللغة الإنجليزية وفق أحدث المناهج المصرية.',
-    features: [
-      'تدريس Math و Science باللغة الإنجليزية مع كبار معلمي اللغات في مصر',
-      'تغطية مناهج Connect و Connect Plus واللغة الإنجليزية المتقدمة',
-      'تدريس اللغة العربية والدراسات الاجتماعية باللغة العربية لامتحانات السفارة',
-      'شرح المصطلحات العلمية والتجارب الافتراضية التفاعلية'
-    ],
-    badge: 'تجريبي ولغات'
+  {
+    key: 'step2',
+    progress: 50,
+    stars: '⭐⭐',
+    badge: 'الخطوة الثانية • تفاعل وتحفيز',
+    title: 'مسابقات ذكية، نقاط تشجيعية، وسبورة تفاعلية',
+    desc: 'أثناء الشرح يحل الطالب أسئلة فورية وألعاب تعليمية تكسبه نقاطاً وأوسمة تميز، مما يحوّل المذاكرة إلى تحدٍّ ممتع ينتظره الطالب كل يوم بشغف.',
+    parentTip: 'لولي الأمر: تحسن ملحوظ في حب الطالب للغة العربية والمواد الدراسية.'
   },
-  international: {
-    title: 'قسم الإنترناشونال والدولي (IGCSE & American Diploma & الهوية الوطنية)',
-    desc: 'موجه لطلاب المدارس الدولية بالخارج، لدعم دراستهم لمواد الهوية المصرية (عربي - دراسات - دين) المقررة لمعادلة الثانوية وسفارات مصر، بالإضافة لدعم مواد الـ IG والأمريكان.',
-    features: [
-      'تدريس مواد الهوية الوطنية المصرية الثلاثة لطلاب الشهادات الأجنبية',
-      'معادلة شهادات الثانوية الأجنبية والدخول في التنسيق المصري',
-      'شرح مبسط ومحبب يناسب الطلاب الذين يواجهون صعوبة في التحدث بالفصحى',
-      'حصص مرنة في عطلات نهاية الأسبوع تلائم جداول المدارس الدولية'
-    ],
-    badge: 'International / IG / SAT'
+  {
+    key: 'step3',
+    progress: 75,
+    stars: '⭐⭐⭐',
+    badge: 'الخطوة الثالثة • متابعة ذكية',
+    title: 'تقارير دورية واضحة لولي الأمر وتصحيح للواجبات',
+    desc: 'لا داعي للقلق أو المتابعة المرهقة بعد العمل؛ نرسل لولي الأمر تقريراً واضحاً بمستوى الحضور، حل الواجبات، وتطور درجات الطالب في كل مادة.',
+    parentTip: 'لولي الأمر: متابعة دقيقة ومطمئنة من هاتفك في أي دولة.'
+  },
+  {
+    key: 'step4',
+    progress: 100,
+    stars: '🏆 ⭐⭐⭐⭐',
+    badge: 'القمة • التفوق في امتحانات السفارة',
+    title: 'جاهزية كاملة لامتحانات «أبناؤنا في الخارج»',
+    desc: 'تدريب أسبوعي على نماذج امتحانات السفارات والاختبارات الإلكترونية، مع معسكرات مراجعة نهائية تضمن ثقة الطالب وتفوقه بأعلى الدرجات.',
+    parentTip: 'لولي الأمر: تفوق دراسي مشرّف مع الحفاظ على الهوية والقرآن.'
   }
-};
+];
 
-function initAcademicTracks() {
-  const trackButtons = document.querySelectorAll('.track-tab-btn');
-  const titleEl = document.getElementById('track-title');
-  const descEl = document.getElementById('track-desc');
-  const badgeEl = document.getElementById('track-badge');
-  const featuresEl = document.getElementById('track-features');
+function initLearningJourney() {
+  const stepBtns = document.querySelectorAll('.journey-step-btn');
+  const progressBar = document.getElementById('journey-progress-bar');
+  const progressText = document.getElementById('journey-progress-pct');
+  const starsEl = document.getElementById('journey-stars');
+  const badgeEl = document.getElementById('journey-detail-badge');
+  const titleEl = document.getElementById('journey-detail-title');
+  const descEl = document.getElementById('journey-detail-desc');
+  const tipEl = document.getElementById('journey-parent-tip');
 
-  if (!trackButtons.length || !titleEl) return;
+  if (!stepBtns.length || !titleEl) return;
 
-  function render(key) {
-    const data = tracksData[key];
+  function selectStep(idx, celebrate = false) {
+    const data = journeySteps[idx];
     if (!data) return;
+
+    stepBtns.forEach((b, i) => {
+      b.classList.toggle('active-step', i === idx);
+    });
+
+    if (progressBar) progressBar.style.width = `${data.progress}%`;
+    if (progressText) progressText.textContent = `${data.progress}%`;
+    if (starsEl) starsEl.textContent = data.stars;
+    if (badgeEl) badgeEl.textContent = data.badge;
     titleEl.textContent = data.title;
-    descEl.textContent = data.desc;
-    badgeEl.textContent = data.badge;
-    featuresEl.innerHTML = data.features.map(f => `
-      <li class="flex items-start gap-3">
-        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-100 text-teal-700 flex-shrink-0 mt-0.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-        </span>
-        <span class="text-slate-700 font-medium">${f}</span>
-      </li>
-    `).join('');
+    if (descEl) descEl.textContent = data.desc;
+    if (tipEl) tipEl.textContent = data.parentTip;
+
+    if (celebrate && data.progress === 100 && typeof confetti === 'function') {
+      confetti({ particleCount: 55, spread: 70, origin: { y: 0.65 } });
+    }
   }
 
-  trackButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      trackButtons.forEach(b => b.classList.remove('active', 'bg-teal-600', 'text-white'));
-      btn.classList.add('active', 'bg-teal-600', 'text-white');
-      render(btn.getAttribute('data-track'));
-    });
+  stepBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectStep(idx, true));
   });
 
-  render('arabic');
+  selectStep(0, false);
 }
 
 // 4. YOUNG INVESTOR GAME (Need vs Want)
@@ -511,7 +501,7 @@ function initYoungInvestorGame() {
 
     if (chosenType === item.type) {
       score += 20;
-      if (scoreBadge) scoreBadge.textContent = `نقاطك الاستثمارية: ${score} 💰`;
+      if (scoreBadge) scoreBadge.textContent = `نقاطك: ${score} 💰`;
       feedback.className = 'p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold flex items-center gap-2';
       feedback.innerHTML = `
         <span class="text-xl">🌟</span>
@@ -583,10 +573,10 @@ function initPackagesToggle() {
   cycleBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       cycleBtns.forEach(b => {
-        b.classList.remove('bg-[#E9356E]', 'text-white', 'shadow-md');
+        b.classList.remove('bg-slate-900', 'text-white', 'shadow-md');
         b.classList.add('text-slate-600');
       });
-      btn.classList.add('bg-[#E9356E]', 'text-white', 'shadow-md');
+      btn.classList.add('bg-slate-900', 'text-white', 'shadow-md');
       btn.classList.remove('text-slate-600');
 
       const cycle = btn.getAttribute('data-cycle');
@@ -719,85 +709,4 @@ function initEnrollmentModal() {
       }
     });
   }
-}
-
-// 8. Countdown Timer
-function initCountdownTimer() {
-  const hoursEl = document.getElementById('cd-hours');
-  const minutesEl = document.getElementById('cd-minutes');
-  const secondsEl = document.getElementById('cd-seconds');
-
-  if (!hoursEl || !minutesEl || !secondsEl) return;
-
-  let totalSeconds = 24 * 3600 + 45 * 60;
-  setInterval(() => {
-    if (totalSeconds <= 0) totalSeconds = 24 * 3600;
-    totalSeconds--;
-    const h = Math.floor(totalSeconds / 3600);
-    const m = Math.floor((totalSeconds % 3600) / 60);
-    const s = totalSeconds % 60;
-    hoursEl.textContent = String(h).padStart(2, '0');
-    minutesEl.textContent = String(m).padStart(2, '0');
-    secondsEl.textContent = String(s).padStart(2, '0');
-  }, 1000);
-}
-
-// 9. INTERACTIVE SUCCESS LADDER (سُلّم النجاح اليومي)
-const ladderStepsInfo = {
-  success: {
-    badge: '🏆 القمة: النجاح والتفوق',
-    title: 'أصبحتَ أفضل نسخة من نفسك!',
-    desc: 'الوصول للقمة ليس مجرد درجات عالية في امتحانات أبناؤنا في الخارج، بل بناء طالب واثق، منضبط، ومستعد للمستقبل.'
-  },
-  growth: {
-    badge: '🌱 النمو المستمر (Growth)',
-    title: 'تقدُّم بسيط كل يوم يصنع نتائج عظيمة',
-    desc: 'كل حصة مباشرة وكل مسألة تحلّها اليوم تضيف لبنة جديدة في مهاراتك العلمية واللغوية.'
-  },
-  focus: {
-    badge: '🎯 التركيز والانضباط (Focus & Discipline)',
-    title: 'التركيز في خطوات صغيرة متتالية',
-    desc: 'فصولنا الصغيرة التفاعلية تضمن مشاركة كل طالب بتركيز بعيداً عن التشتت.'
-  },
-  patience: {
-    badge: '💪 الصبر وبذل الجهد (Patience & Effort)',
-    title: 'الأحلام الكبيرة تحتاج وقتاً لكنها تستحق',
-    desc: 'نتدرّج مع الطالب خطوة بخطوة مع أوراق العمل والتسجيلات المتاحة ٢٤/٧ للمراجعة بدون ضغط.'
-  },
-  confidence: {
-    badge: '✨ الثقة والاجتهاد (Confidence & Hard Work)',
-    title: 'تشجيع مستمر وثقة في كل محاولة',
-    desc: 'معلمونا يدعمون الطالب نفسياً وتربوياً ليكسر حاجز الخوف من الامتحانات ويشارك بشجاعة.'
-  },
-  dreams: {
-    badge: '❤️ أحلام كبيرة ونسخة أفضل (Dreams & Better Me)',
-    title: 'البداية من حلم جميل ونية صادقة',
-    desc: 'نبدأ مع كل طالب من مستواه الحالي لنكتشف موهبته ونرسم معاً طريق تفوقه أينما كان حول العالم.'
-  }
-};
-
-function initSuccessLadder() {
-  const rungs = document.querySelectorAll('.ladder-rung');
-  const badgeEl = document.getElementById('ladder-detail-badge');
-  const titleEl = document.getElementById('ladder-detail-title');
-  const descEl = document.getElementById('ladder-detail-desc');
-
-  if (!rungs.length || !titleEl) return;
-
-  rungs.forEach(rung => {
-    rung.addEventListener('click', () => {
-      rungs.forEach(r => r.classList.remove('active-rung'));
-      rung.classList.add('active-rung');
-      const key = rung.getAttribute('data-step');
-      const info = ladderStepsInfo[key];
-      if (info) {
-        if (badgeEl) badgeEl.textContent = info.badge;
-        titleEl.textContent = info.title;
-        if (descEl) descEl.textContent = info.desc;
-      }
-      if (key === 'success' && typeof confetti === 'function') {
-        confetti({ particleCount: 55, spread: 70, origin: { y: 0.65 } });
-      }
-    });
-  });
 }
