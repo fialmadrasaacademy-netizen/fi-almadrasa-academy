@@ -1,7 +1,8 @@
 /**
- * Fi Almadrasa Academy - Student Registration, Google Login & Payment-Gated Classroom
- * Enforces triple name, parent phone, Google OAuth, and strict paid-only access via Supabase RLS.
+ * Fi Almadrasa Academy - Integrated Student Registration, Google Login & Payment-Gated Classroom
+ * Enforces triple name, parent phone, Google OAuth inside Student Panel, and paid-only access via Supabase RLS.
  */
+(function () {
 
 const SUPABASE_URL = 'https://xggolwfcgggopkrqzprr.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gP5k5XTvb5p_G4evxdlk7Q_fmkdsrsN';
@@ -167,10 +168,12 @@ async function bootstrapSession() {
 
     if (errDesc) {
       showToast(`❌ تعذر تسجيل الدخول عبر Google: ${errDesc}`, true);
-      history.replaceState(null, '', window.location.pathname + window.location.search);
+      history.replaceState(null, '', window.location.pathname + window.location.search + '#student-portal');
+      document.getElementById('student-portal')?.scrollIntoView({ behavior: 'smooth' });
     } else if (accessToken) {
       saveSession({ access_token: accessToken, refresh_token: refreshToken || '' });
-      history.replaceState(null, '', window.location.pathname + window.location.search);
+      history.replaceState(null, '', window.location.pathname + window.location.search + '#student-portal');
+      document.getElementById('student-portal')?.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
@@ -319,10 +322,10 @@ function initGoogleAuthButton() {
         }
       }
 
-      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      const redirectTo = `${window.location.origin}${window.location.pathname}#student-portal`;
       window.location.href = `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
     } catch {
-      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      const redirectTo = `${window.location.origin}${window.location.pathname}#student-portal`;
       window.location.href = `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
     }
   });
@@ -533,16 +536,18 @@ function initCompleteProfileForm() {
 
 function initDashboardControls() {
   const logoutBtn = document.getElementById('student-logout-btn');
+  const compLogoutBtn = document.getElementById('comp-logout-btn');
   const refreshBtn = document.getElementById('refresh-payment-status-btn');
   const filterBtns = document.querySelectorAll('.video-filter-btn');
 
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-      clearSession();
-      switchView('auth');
-      showToast('تم تسجيل الخروج بنجاح');
-    });
-  }
+  const handleLogout = () => {
+    clearSession();
+    switchView('auth');
+    showToast('تم تسجيل الخروج بنجاح');
+  };
+
+  if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+  if (compLogoutBtn) compLogoutBtn.addEventListener('click', handleLogout);
 
   if (refreshBtn) {
     refreshBtn.addEventListener('click', async () => {
@@ -557,9 +562,9 @@ function initDashboardControls() {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => {
-        b.className = 'video-filter-btn px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs transition';
+        b.className = 'video-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs transition';
       });
-      btn.className = 'video-filter-btn px-3.5 py-2 rounded-xl bg-slate-900 text-white font-black text-xs transition';
+      btn.className = 'video-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white font-black text-xs transition';
       activeVideoFilter = btn.getAttribute('data-track') || 'all';
       renderPaidVideosGrid();
     });
@@ -778,3 +783,5 @@ function openVideoPlayerModal(videoItem) {
   modal.classList.remove('hidden');
   modal.classList.add('flex');
 }
+
+})();
