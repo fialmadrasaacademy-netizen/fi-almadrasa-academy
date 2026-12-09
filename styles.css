@@ -1,21 +1,15 @@
-/* Fi Almadrasa Academy - Sky, Sunrise Peach, Golden Trophy & Fresh Leaf Palette */
+/* Fi Almadrasa Academy - Clean White, Warm Orange & Subtle Blue Palette */
 
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap');
 
 :root {
-  --sky-blue: #3B82F6;
-  --sky-soft: #60A5FA;
-  --sky-light: #E0F2FE;
-  --sunrise-pink: #F472B6;
-  --sunrise-rose: #FB7185;
-  --sunrise-blush: #FFE4E6;
-  --trophy-gold: #F59E0B;
-  --sun-highlight: #FEF08A;
-  --leaf-green: #22C55E;
-  --lavender: #8B5CF6;
-  --wood-warm: #D97706;
-  --wood-cream: #FFFDF7;
-  --ink-dark: #1E293B;
+  --brand-white: #FFFFFF;
+  --brand-soft: #FFFBF7;
+  --brand-orange: #F97316;
+  --brand-orange-dark: #EA580C;
+  --brand-orange-light: #FFF7ED;
+  --subtle-blue: #0284C7;
+  --subtle-blue-light: #F0F9FF;
 }
 
 * {
@@ -27,19 +21,19 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar in Sky Blue */
+/* Custom scrollbar in Warm Orange */
 ::-webkit-scrollbar {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #f0f9ff;
+  background: #fff7ed;
 }
 ::-webkit-scrollbar-thumb {
-  background: #7dd3fc;
+  background: #fdba74;
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+  background: #f97316;
 }
 
 @keyframes softFloat {
@@ -73,10 +67,10 @@ html {
 
 @keyframes trophyGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
+    filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.35));
   }
   50% {
-    filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.85));
+    filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.7));
   }
 }
 
@@ -96,66 +90,65 @@ html {
   animation: trophyGlow 2.8s ease-in-out infinite;
 }
 
-/* Sky-to-Sunrise Hero Gradient (Inspired directly by the Success Ladder sunrise sky) */
+/* Clean White + Warm Orange + Subtle Blue Hero Background */
 .hero-sunrise-bg {
   background:
-    radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
-    radial-gradient(circle at 12% 85%, rgba(251, 146, 60, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 35% 60%, rgba(244, 114, 182, 0.16) 0%, transparent 50%),
-    linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 52%, #FFF1F2 100%);
+    radial-gradient(circle at 85% 18%, rgba(249, 115, 22, 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
+    linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
 }
 
-/* Ladder section sky backdrop */
+/* Clean Ladder Section Backdrop */
 .ladder-sky-bg {
   background:
-    radial-gradient(circle at 15% 15%, rgba(74, 222, 128, 0.14) 0%, transparent 35%),
-    radial-gradient(circle at 85% 85%, rgba(253, 224, 71, 0.25) 0%, transparent 45%),
-    linear-gradient(160deg, #DBEAFE 0%, #EFF6FF 38%, #FCE7F3 78%, #FEF3C7 100%);
+    radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.07) 0%, transparent 40%),
+    linear-gradient(180deg, #FFFDFB 0%, #FFF7ED 55%, #FFFFFF 100%);
 }
 
-/* Yellow highlighter marker like "the best version" */
+/* Warm Soft Orange/Amber Highlight Marker */
 .marker-yellow {
-  background: linear-gradient(180deg, transparent 45%, #FEF08A 45%, #FDE047 92%, transparent 92%);
+  background: linear-gradient(180deg, transparent 48%, #FFEDD5 48%, #FDBA74 92%, transparent 92%);
   padding: 0 6px;
   border-radius: 4px;
 }
 
-/* Pink blush brush card like "Big dreams take time..." */
+/* Soft Warm Orange Note Card */
 .blush-note-card {
-  background: linear-gradient(135deg, #FFE4E6 0%, #FCE7F3 100%);
-  border: 2px dashed #FDA4AF;
-  box-shadow: 0 10px 25px -8px rgba(244, 114, 182, 0.25);
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+  border: 2px dashed #FB923C;
+  box-shadow: 0 10px 24px -8px rgba(249, 115, 22, 0.18);
 }
 
-/* Wooden ladder rails & rungs */
+/* Clean White & Orange Ladder */
 .wooden-ladder {
   position: relative;
-  border-left: 10px solid #C28246;
-  border-right: 10px solid #C28246;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: inset 0 0 18px rgba(180, 110, 50, 0.15);
+  border-left: 8px solid #EA580C;
+  border-right: 8px solid #EA580C;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 30px -10px rgba(249, 115, 22, 0.15);
 }
 
 .ladder-rung {
-  background: linear-gradient(180deg, #FFFDF9 0%, #F5E6D3 100%);
-  border: 1.5px solid #D9A066;
-  box-shadow: 0 4px 8px rgba(146, 64, 14, 0.12);
+  background: #FFFFFF;
+  border: 1.5px solid #FED7AA;
+  box-shadow: 0 3px 8px rgba(234, 88, 12, 0.07);
   transition: all 0.22s ease;
   cursor: pointer;
 }
 
 .ladder-rung:hover,
 .ladder-rung.active-rung {
-  transform: scale(1.03);
-  background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%);
-  border-color: #D97706;
-  box-shadow: 0 8px 16px rgba(217, 119, 6, 0.22);
+  transform: scale(1.02);
+  background: #FFF7ED;
+  border-color: #F97316;
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.18);
 }
 
 .pattern-dots {
-  background-image: radial-gradient(rgba(59, 130, 246, 0.16) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(249, 115, 22, 0.12) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
 }
 
 /* Cards & Interactions */
@@ -164,22 +157,22 @@ html {
 }
 .feature-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 35px -10px rgba(59, 130, 246, 0.14);
+  box-shadow: 0 20px 35px -10px rgba(249, 115, 22, 0.14);
 }
 
 .session-row {
   transition: all 0.2s ease;
 }
 .session-row:hover {
-  background-color: #F0F9FF;
+  background-color: #FFFBF7;
   transform: translateX(-4px);
 }
 
 .session-track-btn.active {
-  background-color: #F59E0B;
-  color: #1E293B;
-  border-color: #FBBF24;
-  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.45);
+  background-color: #F97316;
+  color: #FFFFFF;
+  border-color: #EA580C;
+  box-shadow: 0 4px 14px -2px rgba(249, 115, 22, 0.4);
 }
 
 /* Accordion */
