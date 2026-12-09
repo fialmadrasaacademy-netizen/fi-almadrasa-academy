@@ -18,6 +18,30 @@
   box-sizing: border-box;
 }
 
+/* Crisp Arabic Typography & Airy Word Spacing */
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] body {
+  word-spacing: 0.09em;
+  line-height: 1.8;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  word-spacing: 0.11em;
+  line-height: 1.45 !important;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] li,
+[dir="rtl"] label {
+  line-height: 1.85;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -85,12 +109,43 @@ html {
   }
 }
 
+@keyframes logoNavMotion {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-2.5deg) scale(1.04);
+  }
+  75% {
+    transform: translateY(2px) rotate(2.5deg) scale(1.02);
+  }
+}
+
+@keyframes logoHeroMotion {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.025);
+  }
+}
+
 .animate-float-gentle {
   animation: floatGentle 4.5s ease-in-out infinite;
 }
 
 .animate-float-delayed {
   animation: floatDelayed 5.2s ease-in-out infinite;
+}
+
+.animate-logo-nav {
+  animation: logoNavMotion 3.8s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-logo-hero {
+  animation: logoHeroMotion 5s ease-in-out infinite;
+  transform-origin: center center;
 }
 
 .animate-live {
@@ -224,6 +279,8 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .animate-float-gentle,
   .animate-float-delayed,
+  .animate-logo-nav,
+  .animate-logo-hero,
   .animate-blob,
   .btn-shimmer::after {
     animation: none !important;
